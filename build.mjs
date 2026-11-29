@@ -57,10 +57,10 @@ function layout({ path, title, description, body, landing = false, noindex = fal
     : `<header class="site-head"><div class="wrap"><a class="logo" href="${L("")}">${logo}${wordmark}</a>
       <nav class="nav" aria-label="Main"><a href="${L("rebates/")}">Rebates</a><a href="${L("tools/")}">Calculators</a><a href="${L("guides/")}">Guides</a><a href="${L("the-standard/")}">The Standard</a><a href="${L("how-it-works/")}">How it works</a><a class="btn btn-small" href="${L("rebate-quiz/")}" data-keep-tags>See my rebate</a></nav></div></header>`;
   const foot = `<footer class="site-foot"><div class="wrap">
-    ${landing ? "" : `<div><h3>Rebates</h3><ul>${CODES.map((c) => `<li><a href="${L("rebates/" + stateInfo[c].slug + "/")}">${R.states[c]}</a></li>`).join("")}</ul></div>
-    <div><h3>Calculators</h3><ul><li><a href="${L("tools/stc-calculator/")}">STC rebate calculator</a></li><li><a href="${L("tools/battery-rebate-calculator/")}">Battery rebate calculator</a></li><li><a href="${L("tools/solar-savings-calculator/")}">Solar savings calculator</a></li></ul></div>
-    <div><h3>Guides</h3><ul>${guides.map((g) => `<li><a href="${L("guides/" + g.slug + "/")}">${esc(g.short)}</a></li>`).join("")}</ul></div>`}
-    <div><h3>${esc(brand.name)}</h3><ul><li><a href="${L("the-standard/")}">The Solar Standard checklist</a></li><li><a href="${L("how-it-works/")}">How it works</a></li><li><a href="${L("privacy/")}">Privacy policy</a></li><li><a href="${L("collection-statement/")}">Collection statement</a></li><li><a href="${L("terms/")}">Terms of use</a></li>${brand.social?.facebook ? `<li><a href="${brand.social.facebook}" rel="me noopener" target="_blank">Facebook</a></li>` : ""}${brand.social?.instagram ? `<li><a href="${brand.social.instagram}" rel="me noopener" target="_blank">Instagram</a></li>` : ""}<li>${esc(brand.email)}</li></ul></div>
+    ${landing ? "" : `<div><h2>Rebates</h2><ul>${CODES.map((c) => `<li><a href="${L("rebates/" + stateInfo[c].slug + "/")}">${R.states[c]}</a></li>`).join("")}</ul></div>
+    <div><h2>Calculators</h2><ul><li><a href="${L("tools/stc-calculator/")}">STC rebate calculator</a></li><li><a href="${L("tools/battery-rebate-calculator/")}">Battery rebate calculator</a></li><li><a href="${L("tools/solar-savings-calculator/")}">Solar savings calculator</a></li></ul></div>
+    <div><h2>Guides</h2><ul>${guides.map((g) => `<li><a href="${L("guides/" + g.slug + "/")}">${esc(g.short)}</a></li>`).join("")}</ul></div>`}
+    <div><h2>${esc(brand.name)}</h2><ul><li><a href="${L("the-standard/")}">The Solar Standard checklist</a></li><li><a href="${L("how-it-works/")}">How it works</a></li><li><a href="${L("privacy/")}">Privacy policy</a></li><li><a href="${L("collection-statement/")}">Collection statement</a></li><li><a href="${L("terms/")}">Terms of use</a></li>${brand.social?.facebook ? `<li><a href="${brand.social.facebook}" rel="me noopener" target="_blank">Facebook</a></li>` : ""}${brand.social?.instagram ? `<li><a href="${brand.social.instagram}" rel="me noopener" target="_blank">Instagram</a></li>` : ""}<li>${esc(brand.email)}</li></ul></div>
     <div class="foot-legal"><span>${esc(brand.name)} is operated by ${esc(brand.legalName)}, ABN ${esc(brand.abn)}. We are a marketing service, not a solar retailer or installer. Quotes and installations are provided by our installation partner, named in our collection statement.</span><span>The Solar Standard is a private business. It is not a government body and is not affiliated with or endorsed by Standards Australia. References to AS/NZS standards describe the requirements our installation partner commits to.</span><span>Rebate figures are estimates as at ${R.asAt}. Your installer confirms the exact amount after assessing your home.</span></div>
   </div></footer>`;
   return `<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -70,12 +70,13 @@ function layout({ path, title, description, body, landing = false, noindex = fal
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">`}
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="website"><meta property="og:locale" content="en_AU"><meta property="og:url" content="${brand.domain}/${path}"><meta property="og:site_name" content="${esc(brand.name)}"><meta property="og:image" content="${brand.domain}/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@500;600;700&display=swap"></noscript>
 <link rel="stylesheet" href="${L.root}assets/site.css">
 ${noindex ? "" : SITE_LD}${jsonld}${pixel}${gtag}
 </head><body${landing ? ' class="lp"' : ""}>
+<a class="skip" href="#main">Skip to content</a>
 ${head}
-<main id="main">${body}</main>
+<main id="main" tabindex="-1">${body}</main>
 ${foot}
 <script>window.SITE=${JSON.stringify(site)};</script>
 <script src="${L.root}assets/rebates.js"></script><script src="${L.root}assets/site.js"></script>
@@ -229,7 +230,7 @@ for (const code of CODES) {
 page("tools/", (L) => layout({
   path: "tools/", title: `Solar Rebate Calculators | ${brand.name}`, description: "Free calculators for the STC solar rebate, the battery rebate and solar savings.",
   body: `<div class="wrap section"><div class="section-head"><p class="crumbs"><a href="${L("")}">Home</a> / Calculators</p><h1>Calculators</h1><p class="muted">Each one shows its working, so you can check it against a quote.</p></div>
-  <div class="tiles"><a class="tile" href="${L("tools/stc-calculator/")}"><h3>STC rebate calculator</h3><p class="muted small">Postcode, system size, install year.</p></a><a class="tile" href="${L("tools/battery-rebate-calculator/")}"><h3>Battery rebate calculator</h3><p class="muted small">Federal tiers plus WA's scheme.</p></a><a class="tile" href="${L("tools/solar-savings-calculator/")}"><h3>Solar savings calculator</h3><p class="muted small">Savings and payback from your bill.</p></a></div></div>`
+  <div class="tiles"><a class="tile" href="${L("tools/stc-calculator/")}"><h2>STC rebate calculator</h2><p class="muted small">Postcode, system size, install year.</p></a><a class="tile" href="${L("tools/battery-rebate-calculator/")}"><h2>Battery rebate calculator</h2><p class="muted small">Federal tiers plus WA's scheme.</p></a><a class="tile" href="${L("tools/solar-savings-calculator/")}"><h2>Solar savings calculator</h2><p class="muted small">Savings and payback from your bill.</p></a></div></div>`
 }, L));
 
 const calcCta = (L) => `<div class="callout">Want this checked against your actual roof? <a href="${L("rebate-quiz/")}">Get a free quote</a> from our installation partner.</div>`;
@@ -279,7 +280,7 @@ page("tools/solar-savings-calculator/", (L) => layout({
 page("guides/", (L) => layout({
   path: "guides/", title: `Solar & Battery Guides | ${brand.name}`, description: "Plain-English guides to solar rebates, battery rebates and reading a solar quote.",
   body: `<div class="wrap section"><div class="section-head"><p class="crumbs"><a href="${L("")}">Home</a> / Guides</p><h1>Guides</h1></div>
-  <div class="tiles">${guides.map((g) => `<a class="tile" href="${L("guides/" + g.slug + "/")}"><h3>${esc(g.title)}</h3><p class="muted small">${esc(g.description)}</p></a>`).join("")}</div></div>`
+  <div class="tiles">${guides.map((g) => `<a class="tile" href="${L("guides/" + g.slug + "/")}"><h2>${esc(g.title)}</h2><p class="muted small">${esc(g.description)}</p></a>`).join("")}</div></div>`
 }, L));
 
 // Every general guide links to each state's rebate page with descriptive anchor text.

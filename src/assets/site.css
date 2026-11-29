@@ -46,6 +46,9 @@ img { max-width: 100%; height: auto; }
 a { color: var(--teal); text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; border-radius: 4px; }
+.skip { position: absolute; left: 0.75rem; top: -4rem; z-index: 100; padding: 0.6rem 1rem; background: var(--ink); color: var(--surface); border-radius: 6px; font-weight: 700; text-decoration: none; }
+.skip:focus { top: 0.75rem; }
+main:focus { outline: none; }
 h1, h2, h3 { font-family: var(--display); line-height: 1.12; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
 h1 { font-size: var(--step-3); font-weight: 700; }
 h2 { font-size: var(--step-2); font-weight: 650; }
@@ -76,7 +79,7 @@ p { margin: 0; }
 .nav a.btn, .nav a.btn:hover { color: var(--teal-ink); }
 .site-foot { margin-top: 4rem; border-top: 1px solid var(--line); background: var(--surface); }
 .site-foot .wrap { padding-block: 2.5rem; display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); font-size: var(--step--1); }
-.site-foot h3 { font-size: 0.95rem; margin-bottom: 0.5rem; }
+.site-foot h2 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.5rem; }
 .site-foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
 .site-foot a { color: var(--ink); }
 .foot-legal { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 1.2rem; color: var(--muted); display: grid; gap: 0.4rem; }
@@ -179,7 +182,7 @@ p { margin: 0; }
 .tiles { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 .tile { display: grid; gap: 0.4rem; align-content: start; padding: 1.1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); text-decoration: none; color: var(--ink); min-width: 0; }
 .tile:hover { border-color: var(--teal); }
-.tile h3 { font-size: 1.1rem; }
+.tile h2, .tile h3 { font-size: 1.1rem; font-weight: 600; }
 .tile .num { color: var(--teal); font-weight: 600; }
 .statebar { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .statebar a { padding: 0.45rem 0.9rem; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 0.9rem; background: var(--surface); font-family: var(--mono); }
