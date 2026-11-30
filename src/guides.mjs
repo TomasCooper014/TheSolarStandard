@@ -135,8 +135,8 @@ export const guides = [
     slug: "solar-battery-price",
     short: "Battery prices",
     title: "Solar battery prices in 2026: what you'll pay after the rebate",
-    seoTitle: "Solar Battery Prices 2026: Cost After the Rebate",
-    description: "Typical installed prices for 5, 10 and 13.5 kWh home batteries after the federal rebate, what changes on 1 January and how to compare quotes.",
+    seoTitle: "Solar Battery Rebate & Prices 2026",
+    description: "How much the federal battery rebate takes off a 5, 10 or 13.5 kWh home battery, typical prices after it, and what changes on 1 January.",
     sources: ["priceSolax", "priceSolarCalc", "priceSolarNerds", "batteries"],
     html: ({ R, money, L }) => {
       const now = R.currentWindow(), next = R.nextWindow(now) || now, step = R.longDate(R.addDays(now.to, 1));
@@ -165,7 +165,7 @@ export const guides = [
     slug: "solar-panel-cost",
     short: "Solar panel cost",
     title: "How much do solar panels cost in 2026?",
-    seoTitle: "Solar Panel Cost 2026: 6.6 kW and 10 kW Prices",
+    seoTitle: "Solar Panel Cost 2026: 6.6 kW & 10 kW",
     description: "Typical installed prices for 6.6 kW and 10 kW solar systems after the STC rebate, the rebate in each capital city and what changes on 1 January.",
     sources: ["priceGridly", "priceSolarx"],
     html: ({ R, money, L }) => {
@@ -197,7 +197,7 @@ export const guides = [
     slug: "solar-installation-process",
     short: "Installation, step by step",
     title: "Solar and battery installation: what happens from quote to switch-on",
-    seoTitle: "Solar & Battery Installation: Step by Step",
+    seoTitle: "Solar & Battery Installation Steps",
     description: "The steps from first quote to switch-on for solar panels and home batteries: site check, network approval, install day, inspection and the meter.",
     sources: ["batteries"],
     html: ({ R, money, L }) => `
@@ -221,7 +221,7 @@ export const guides = [
     slug: "how-to-choose-a-home-battery",
     short: "Choosing a battery",
     title: "How to choose a home battery: size, warranty and backup",
-    seoTitle: "How to Choose a Home Battery (2026 Guide)",
+    seoTitle: "How to Choose a Home Battery (2026)",
     description: "How to size a home battery to your evening use, compare warranties, decide on blackout backup and keep the federal rebate.",
     sources: ["batteries"],
     html: ({ R, money, L }) => `
@@ -270,7 +270,8 @@ ${qldFaq({ R, money }).map(([q, a]) => `<h2>${q}</h2><p>${a}</p>`).join("\n")}
     slug: "how-solar-rebates-work",
     short: "How solar rebates work",
     title: "How solar and battery rebates work in Australia",
-    description: "STCs, zones, deeming years and the battery program, explained in plain English.",
+    seoTitle: "How Solar & Battery Rebates Work",
+    description: "How STCs, zones and deeming years set the federal solar rebate, how the battery rebate works, and which states add a rebate on top.",
     sources: ["batteries", "qldRenters"],
     html: ({ R, money, L }) => {
       const s = R.solarStcs(6.6, 3, 2026);
@@ -292,7 +293,8 @@ ${qldFaq({ R, money }).map(([q, a]) => `<h2>${q}</h2><p>${a}</p>`).join("\n")}
     slug: "battery-rebate-2027",
     short: "Battery rebate 2027",
     title: "What changes to the battery rebate on 1 January 2027",
-    description: "The rate drops from 6.8 to 5.7 certificates per kWh. Here's what that's worth and what to ignore.",
+    seoTitle: "Battery Rebate Change: 1 January 2027",
+    description: "The federal battery rebate steps down on 1 January 2027. What the drop is worth on a 10, 13.5 or 20 kWh battery, and whether to rush.",
     sources: ["batteries"],
     html: ({ R, money, L }) => {
       const a = R.batteryWindows[0].factor, b = R.batteryWindows[1].factor;
@@ -316,7 +318,8 @@ ${rows.map(([k, x, y]) => `<tr><td>${k} kWh</td><td class="num mono">${money(x)}
     slug: "how-to-read-a-solar-quote",
     short: "Reading a solar quote",
     title: "How to read a solar quote",
-    description: "The seven things a good quote shows, and what to ask when one is missing.",
+    seoTitle: "How to Read a Solar Quote (Checklist)",
+    description: "The seven things a good solar quote should show, from the itemised STC rebate to warranties and export limits, and what to ask if one is missing.",
     html: ({ L }) => `
 <p>Two quotes for the "same" system can be thousands of dollars apart for good reasons, or bad ones. These are the things a quote should spell out.</p>
 <ol>
@@ -338,7 +341,8 @@ ${rows.map(([k, x, y]) => `<tr><td>${k} kWh</td><td class="num mono">${money(x)}
     slug: "is-a-battery-worth-it",
     short: "Is a battery worth it?",
     title: "Is a home battery worth it?",
-    description: "When a battery pays for itself, and when you're better off waiting.",
+    seoTitle: "Is a Home Battery Worth It in 2026?",
+    description: "When a home battery pays for itself, when you're better off waiting, and how to size one to your evening use, not the biggest rebate.",
     sources: ["batteries"],
     html: ({ R, money, L }) => {
       const r = R.batteryStcs(13.5, R.batteryWindows[0].factor) * R.stcPrice;
@@ -357,7 +361,7 @@ ${rows.map(([k, x, y]) => `<tr><td>${k} kWh</td><td class="num mono">${money(x)}
     slug: "solar-feed-in-tariffs-by-state",
     short: "Feed-in tariffs by state",
     title: "Solar feed-in tariffs by state, 2026-27",
-    seoTitle: "Solar Feed-in Tariffs by State 2026-27 (Australia)",
+    seoTitle: "Solar Feed-in Tariffs by State 2026-27",
     description: "What each state pays for the solar you export from 1 July 2026, who sets it, and why the feed-in tariff now matters less than using your own power.",
     sources: ["fitNsw", "fitVic", "fitQld", "fitTas", "fitWa", "fitNt", "energyMadeEasy"],
     faq: fitFaq,
@@ -377,7 +381,7 @@ ${fitFaq({ R, money }).map(([q, a]) => `<h2>${q}</h2><p>${a}</p>`).join("\n")}
     slug: "do-i-need-a-switchboard-upgrade",
     short: "Switchboard upgrades",
     title: "Do I need a switchboard upgrade for solar or a battery?",
-    seoTitle: "Switchboard Upgrade for Solar or a Battery: Do You Need One?",
+    seoTitle: "Switchboard Upgrade for Solar & Battery",
     description: "The signs your switchboard will need work before solar or a battery goes in, what it typically costs and how to make sure it's on the quote.",
     sources: ["switchNsw", "switchQld"],
     html: ({ L }) => `
