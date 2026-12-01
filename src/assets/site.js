@@ -140,7 +140,7 @@
     this.root.innerHTML = '<h2 tabindex="-1">Thanks for checking</h2>' +
       '<p>Solar and battery rebates are claimed on the property, so the owner needs to arrange the install. Many landlords are open to it, because it lifts the value of the home.</p>' +
       (this.data.state === "QLD"
-        ? '<p class="muted small">In Queensland, your landlord may be eligible for up to $3,500 towards solar through the state\'s Supercharged Solar for Renters program. The landlord applies, needs your consent, and must get conditional approval before the install. Details are on the <a href="https://www.qld.gov.au/solar-for-renters" target="_blank" rel="noopener">Queensland Government website</a>.</p>'
+        ? '<p class="muted small">In Queensland, your landlord may be eligible for up to $3,500 towards solar through the state\'s Supercharged Solar for Renters program. The landlord applies, needs your consent, and must get conditional approval before the install. Details are on the <a href="https://www.qld.gov.au/housing/home-energy-savings/supercharged-solar-for-renters" target="_blank" rel="noopener">Queensland Government website</a>.</p>'
         : '<p class="muted small">Victoria and Queensland both run solar programs for rental properties that the landlord applies for with the tenant\'s agreement.</p>') +
       '<div class="quiz-nav"><button type="button" class="linkish" data-back>Go back</button><a class="btn btn-small btn-ghost" href="' + link("guides/how-solar-rebates-work/") + '">How rebates work</a></div>';
     $("[data-back]", this.root).addEventListener("click", function () { self.data.ownership = null; self.render(true); });
