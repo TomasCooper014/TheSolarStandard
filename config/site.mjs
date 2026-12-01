@@ -51,8 +51,8 @@ export const marketPrices = {
 // Official pages the rebate figures are checked against. Shown as "Sources" on guides and
 // rebate pages, and listed in llms.txt, so answers can be traced back.
 export const officialSources = {
-  batteries: { title: "Clean Energy Regulator: Cheaper Home Batteries changes from 1 May 2026", url: "https://cer.gov.au/node/5406" },
-  qldRenters: { title: "Queensland Government: Supercharged Solar for Renters", url: "https://www.qld.gov.au/solar-for-renters" },
+  batteries: { title: "Clean Energy Regulator: Battery rebates are changing 1 May 2026", url: "https://cer.gov.au/news-and-media/media/2026/march/battery-rebates-are-changing-1-may-2026" },
+  qldRenters: { title: "Queensland Government: Supercharged Solar for Renters", url: "https://www.qld.gov.au/housing/home-energy-savings/supercharged-solar-for-renters" },
   qldRentersRules: { title: "Queensland Treasury: Supercharged Solar for Renters eligibility", url: "https://www.treasury.qld.gov.au/policies-and-programs/energy/supercharged-solar-for-renters/" },
   vicSolarHomes: { title: "Solar Victoria: Solar panel (PV) rebate", url: "https://www.solar.vic.gov.au/solar-panel-rebate" },
   vicBatteryLoans: { title: "Solar Victoria: Solar battery loans (closed)", url: "https://www.solar.vic.gov.au/solar-battery-loan" },
@@ -63,7 +63,9 @@ export const officialSources = {
   priceSolax: { title: "SolaX: Solar battery cost in Australia 2026 (June 2026)", url: "https://au.solaxpower.com/blogs/solar-battery-cost-australia-2026-complete-price-guide.html" },
   priceSolarCalc: { title: "SolarCalculator: Solar battery price, savings and payback (May 2026)", url: "https://solarcalculator.com.au/battery-storage/price/" },
   priceSolarNerds: { title: "Solar Nerds: How much does a mid-tier battery cost? (mid-2026)", url: "https://solarnerds.com.au/your-solar-journey/how-much-do-solar-and-batteries-cost/how-much-does-a-mid-tier-battery-cost" },
-  qldBooster: { title: "Queensland Government: Battery Booster (closed)", url: "https://qld.gov.au/housing/home-modifications-energy-savings/battery-booster-program" },
+  // The old Battery Booster page now returns 404. This is the Queensland Government's list of current
+  // home energy programs, which no longer includes Battery Booster (checked 1 December 2026).
+  qldBooster: { title: "Queensland Government: Current home energy savings programs (Battery Booster has closed)", url: "https://www.qld.gov.au/housing/home-energy-savings" },
   // Feed-in tariff sources (checked 21 November 2026, for 1 July 2026 to 30 June 2027)
   fitNsw: { title: "IPART: Solar feed-in tariff benchmarks 2026-27", url: "https://www.ipart.nsw.gov.au/Home/Industries/Energy/Retail-prices/Solar-Energy" },
   fitVic: { title: "Essential Services Commission: Minimum feed-in tariff (no longer set)", url: "https://www.esc.vic.gov.au/electricity-and-gas/electricity-and-gas-tariffs-and-benchmarks/minimum-feed-tariff" },
