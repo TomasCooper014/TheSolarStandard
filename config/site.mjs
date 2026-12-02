@@ -52,6 +52,8 @@ export const marketPrices = {
 // rebate pages, and listed in llms.txt, so answers can be traced back.
 export const officialSources = {
   batteries: { title: "Clean Energy Regulator: Cheaper Home Batteries changes from 1 May 2026", url: "https://cer.gov.au/node/5406" },
+  cerBatteries: { title: "Clean Energy Regulator: Solar batteries (STC factors and eligibility)", url: "https://cer.gov.au/schemes/renewable-energy-target/small-scale-renewable-energy-scheme/small-scale-renewable-energy-systems/solar-batteries" },
+  dcceewBatteryStcs: { title: "DCCEEW: Small-scale technology certificates (STCs) for batteries", url: "https://www.dcceew.gov.au/energy/programs/cheaper-home-batteries/small-scale-technology-certificates" },
   qldRenters: { title: "Queensland Government: Supercharged Solar for Renters", url: "https://www.qld.gov.au/solar-for-renters" },
   qldRentersRules: { title: "Queensland Treasury: Supercharged Solar for Renters eligibility", url: "https://www.treasury.qld.gov.au/policies-and-programs/energy/supercharged-solar-for-renters/" },
   vicSolarHomes: { title: "Solar Victoria: Solar panel (PV) rebate", url: "https://www.solar.vic.gov.au/solar-panel-rebate" },
