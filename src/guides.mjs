@@ -130,20 +130,44 @@ ${faq({ R, money }).map(([q, a]) => `<h2>${q}</h2><p>${a}</p>`).join("\n")}
   };
 });
 
+// Answer-first questions on the federal battery rebate, for the battery price guide.
+// Figures come from rebates.js so they step down with the STC factor. Checked against the
+// Clean Energy Regulator's solar batteries page (updated 29 October 2026) on 2 December 2026.
+const batteryRebateFaq = ({ R, money }) => {
+  const now = R.currentWindow(), until = R.longDate(now.to), p = R.stcLabel;
+  const b10 = R.batteryStcs(10, now.factor), b135 = R.batteryStcs(13.5, now.factor);
+  return [
+    ["How much is the solar battery rebate?",
+     `The federal Cheaper Home Batteries rebate is worth about ${money(b10 * R.stcPrice)} on a 10 kWh battery (${b10} STCs) and about ${money(b135 * R.stcPrice)} on a 13.5 kWh battery (${b135} STCs) installed by ${until}, with certificates at ${p}. The installer usually takes it off the price, and it is the same in every state.`],
+    ["How much is the battery rebate per kWh?",
+     `For batteries installed by ${until} it is ${now.factor} STCs per kWh of usable capacity, about ${money(now.factor * R.stcPrice)} per kWh at ${p}. That full rate applies to the first 14 kWh. Each kWh from 14 to 28 earns 60% of it, each kWh from 28 to 50 earns 15%, and nothing above 50 kWh earns certificates.`],
+    ["Is the battery rebate the same in every state?",
+     `Yes. The Cheaper Home Batteries rebate is a federal program, so a battery earns the same number of certificates anywhere in Australia. Some states add their own incentives on top, such as payments for joining a virtual power plant.`],
+    ["Can I get the rebate for a battery I've already installed?",
+     `Only if no certificates have been claimed for it and it is within 12 months of the install date, because certificates can't be created after that. Only one battery per premises can get the rebate, so a second battery added later doesn't qualify. If your installer took the rebate off your price, it has already been claimed.`],
+    ["Is the battery rebate paid as cash?",
+     `Usually not. You assign the certificates to your installer and they take their value off the price, shown as its own line on the quote. You can choose to keep the certificates and sell them yourself through a REC Registry account, but then you don't get the upfront discount.`]
+  ];
+};
+
 export const guides = [
   {
     slug: "solar-battery-price",
     short: "Battery prices",
-    title: "Solar battery prices in 2026: what you'll pay after the rebate",
-    seoTitle: "Solar Battery Rebate & Prices 2026",
-    description: "How much the federal battery rebate takes off a 5, 10 or 13.5 kWh home battery, typical prices after it, and what changes on 1 January.",
-    sources: ["priceSolax", "priceSolarCalc", "priceSolarNerds", "batteries"],
+    title: "Solar battery rebate and prices in 2026: how much you get and what you'll pay",
+    seoTitle: "Battery Rebate 2026: How Much & Prices",
+    description: "How much the federal battery rebate is worth on a 10 or 13.5 kWh battery, typical prices after the rebate, and what changes on 1 January.",
+    sources: ["cerBatteries", "dcceewBatteryStcs", "priceSolax", "priceSolarCalc", "priceSolarNerds", "batteries"],
+    pageFaq: batteryRebateFaq,
     html: ({ R, money, L }) => {
       const now = R.currentWindow(), next = R.nextWindow(now) || now, step = R.longDate(R.addDays(now.to, 1));
       const bp = marketPrices.batteryPerKwh, rp = marketPrices.batteryRetrofitPerKwh;
       const rows = marketPrices.battery.map((b) => `<tr><td>${b.kwh} kWh</td><td>${money(R.batteryStcs(b.kwh, now.factor) * R.stcPrice)}</td><td>${money(b.low)} to ${money(b.high)}</td><td>${money((R.batteryStcs(b.kwh, now.factor) - R.batteryStcs(b.kwh, next.factor)) * R.stcPrice)}</td></tr>`).join("");
       return `
 <p class="lead-sm"><b>Short answer:</b> most Australian homes pay about ${money(bp.low)} to ${money(bp.high)} per usable kWh for a battery installed with solar, after the federal rebate. A 10 kWh battery usually lands around ${money(marketPrices.battery[1].low)} to ${money(marketPrices.battery[1].high)}. Adding a battery to an existing solar system tends to cost more per kWh, about ${money(rp.low)} to ${money(rp.high)}.</p>
+<h2>How much is the solar battery rebate?</h2>
+${batteryRebateFaq({ R, money }).map(([q, a], i) => i === 0 ? `<p>${a}</p>` : `<h3>${q}</h3><p>${a}</p>`).join("\n")}
+<p>State extras differ, so check <a href="${L("rebates/")}">the rebates in your state</a>, or work out your own battery size in the <a href="${L("tools/battery-rebate-calculator/")}">battery rebate calculator</a>.</p>
 <h2>Typical battery prices after the federal rebate</h2>
 <div class="table-wrap"><table><thead><tr><th>Usable size</th><th>Federal rebate if installed by ${R.longDate(now.to)}</th><th>Typical installed price after the rebate</th><th>Rebate lost from ${step}</th></tr></thead><tbody>${rows}</tbody></table></div>
 <p class="small muted">Prices are market ranges as at ${marketPrices.asAt} from the sources below, including installation and GST. Rebates use ${R.stcLabel} per certificate. Your quote depends on the brand, your switchboard and whether you want blackout backup.</p>

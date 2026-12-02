@@ -289,7 +289,7 @@ const stateLinks = (L) => `<h2>Rebates where you live</h2><p>The federal rebates
 for (const g of guides) {
   const gl =ld({ "@context": "https://schema.org", "@graph": [
     { "@type": "Article", headline: g.title, description: g.description, datePublished: g.published || brand.published, dateModified: MODIFIED, author: { "@id": brand.domain + "/#org" }, publisher: { "@id": brand.domain + "/#org" }, reviewedBy: reviewer, mainEntityOfPage: brand.domain + `/guides/${g.slug}/`, inLanguage: "en-AU" },
-    ...(g.faq ? [{ "@type": "FAQPage", mainEntity: g.faq({ R, money }).map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a.replace(/<[^>]+>/g, "") } })) }] : []),
+    ...(g.faq || g.pageFaq ? [{ "@type": "FAQPage", mainEntity: (g.faq || g.pageFaq)({ R, money }).map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a.replace(/<[^>]+>/g, "") } })) }] : []),
     crumbsLd([["Home", ""], ["Guides", "guides/"], [g.short, `guides/${g.slug}/`]])
   ] });
   page(`guides/${g.slug}/`, (L) => layout({
