@@ -78,7 +78,11 @@ export const officialSources = {
   energyMadeEasy: { title: "Australian Government: Energy Made Easy price comparison", url: "https://www.energymadeeasy.gov.au/" },
   // Switchboard sources (checked 21 November 2026)
   switchNsw: { title: "NSW Climate and Energy Action: Switchboard upgrades", url: "https://energy.nsw.gov.au/households/upgrades/switchboard" },
-  switchQld: { title: "Queensland Electrical Safety Office: Frequently asked questions", url: "https://electricalsafety.qld.gov.au/frequently-asked-questions" }
+  switchQld: { title: "Queensland Electrical Safety Office: Frequently asked questions", url: "https://electricalsafety.qld.gov.au/frequently-asked-questions" },
+  // WA Residential Battery Scheme (checked 3 December 2026)
+  waBattery: { title: "Energy Policy WA: WA Residential Battery Scheme", url: "https://www.wa.gov.au/organisation/energy-policy-wa/wa-residential-battery-scheme" },
+  waBatteryRules: { title: "Energy Policy WA: WA Residential Battery Scheme eligibility requirements", url: "https://www.wa.gov.au/organisation/energy-policy-wa/wa-residential-battery-scheme-eligibility-requirements" },
+  waBatteryQa: { title: "Energy Policy WA: WA Residential Battery Scheme questions and answers", url: "https://www.wa.gov.au/organisation/energy-policy-wa/wa-residential-battery-scheme-questions-answers" }
 };
 
 // Feed-in tariffs by state, 1 July 2026 to 30 June 2027. Only regulator or
