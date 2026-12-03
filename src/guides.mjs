@@ -1,4 +1,5 @@
 import { stateInfo, marketPrices, feedInTariffs } from "../config/site.mjs";
+import { waBatteryGuide } from "./guide-wa-battery.mjs";
 
 // Feed-in tariff questions, answer first. Figures from the regulators for 2026-27.
 const fitFaq = () => [
@@ -403,5 +404,6 @@ ${fitFaq({ R, money }).map(([q, a]) => `<h2>${q}</h2><p>${a}</p>`).join("\n")}
 </ul>
 <p>More on what a good quote shows: <a href="${L("guides/how-to-read-a-solar-quote/")}">how to read a solar quote</a>. Or <a href="${L("rebate-quiz/")}">see the rebate for your postcode</a>.</p>`
   },
+  waBatteryGuide,
   ...stateGuides
 ];
