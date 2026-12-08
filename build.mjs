@@ -16,6 +16,7 @@ const pages = [];
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 cpSync("src/assets", join(OUT, "assets"), { recursive: true });
+cpSync("src/assets/favicon.ico", join(OUT, "favicon.ico")); // browsers and Google also ask for /favicon.ico
 
 function page(path, render) { pages.push({ path, render }); }
 // Version tag on CSS and JS links, from their contents, so browsers fetch new files after each change
