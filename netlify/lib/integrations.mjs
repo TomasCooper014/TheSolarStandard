@@ -104,7 +104,9 @@ export async function sendConfirmation(lead, meta) {
   const brand = env("BRAND_NAME") || "The Solar Standard";
   const from = env("EMAIL_FROM") || `${brand} <hello@example.com>`;
   const lines = lead.estimateLines.map((l) => `<tr><td style="padding:6px 0">${esc(l.label)}</td><td style="padding:6px 0;text-align:right;font-family:monospace">$${Math.round(l.amount).toLocaleString("en-AU")}</td></tr>`).join("");
+  const site = env("SITE_URL") || "https://thesolarstandard.com.au";
   const html = `<div style="font-family:Arial,sans-serif;max-width:560px;color:#14262c;line-height:1.5">
+  <div style="background:#061115;padding:18px 22px;border-radius:8px;margin:0 0 18px"><img src="${site}/assets/email-logo.png" width="220" height="44" alt="${esc(brand)}" style="display:block;border:0"></div>
   <h2 style="margin:0 0 12px">Thanks ${esc(lead.firstName)}, your rebate estimate is in</h2>
   <p>We've passed your enquiry to our installation partner, ${esc(env("PARTNER_NAME") || "XF Energy")}. They'll call you from an Australian number, usually within one business day, to confirm a few details and book a free, no-obligation quote.</p>
   <table style="width:100%;border-collapse:collapse;border-top:1px solid #cfd8d6;border-bottom:1px solid #cfd8d6;margin:16px 0">${lines}
