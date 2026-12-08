@@ -102,7 +102,7 @@ function layout({ path, title, description, body, landing = false, home = false,
   return `<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="${esc(description)}">${verify}<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="description" content="${esc(description)}">${verify}<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png?v=2"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">`}
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="website"><meta property="og:locale" content="en_AU"><meta property="og:url" content="${brand.domain}/${path}"><meta property="og:site_name" content="${esc(brand.name)}"><meta property="og:image" content="${brand.domain}/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
