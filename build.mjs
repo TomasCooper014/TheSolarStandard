@@ -32,8 +32,37 @@ function makeLink(fromPath) {
   L.root = root;
   return L;
 }
-const logo = `<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="8" fill="var(--teal)"/><circle cx="17" cy="15.5" r="6.5" fill="var(--sun)"/><path d="M6 22.5h22" stroke="var(--teal-ink)" stroke-width="2.4" stroke-linecap="round"/><path d="M9 22.5v3.5M13 22.5v2M17 22.5v3.5M21 22.5v2M25 22.5v3.5" stroke="var(--teal-ink)" stroke-width="1.6" stroke-linecap="round"/></svg>`;
-const wordmark = `<span class="wordmark"><span class="wm-the">The</span> Solar Standard</span>`;
+const logo = "";
+// Line icons (24px grid, stroked in currentColor) used across the home page and footer
+const ICONS = {
+  bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.8 0 4.5 1.8 4.5 4.5"/>',
+  shield: '<path d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+  pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  arrow: '<path d="M4 12h15M13 6l6 6-6 6"/>',
+  award: '<circle cx="12" cy="9" r="6"/><circle cx="12" cy="9" r="2.5"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/>',
+  layers: '<path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/>',
+  hardhat: '<path d="M2.5 18.5h19"/><path d="M4.5 18.5V16a7.5 7.5 0 0 1 15 0v2.5"/><path d="M10 9.5V5.5h4v4"/>',
+  doc: '<path d="M6 2.5h8l4 4v15H6z"/><path d="M14 2.5v4h4M9 11h6M9 14.5h6M9 18h4"/>',
+  handshake: '<path d="M2 10.5 6 7l3.5 1.5L13 7l4 1.5 5 2.5"/><path d="M5.5 14.5 9 18c.8.8 2 .8 2.8 0l6.2-6.2"/><path d="M13 7 8.5 11.5c-.6.6-.6 1.5 0 2.1.6.6 1.5.6 2.1 0L13 11"/><path d="M2 10.5l3.5 4M22 11l-4 4"/>',
+  coins: '<ellipse cx="9" cy="6" rx="6" ry="2.5"/><path d="M3 6v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V6"/><path d="M3 10v4c0 1.4 2.7 2.5 6 2.5"/><ellipse cx="15" cy="14" rx="6" ry="2.5"/><path d="M9 14v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-4"/>',
+  bars: '<path d="M4 20v-5M9 20v-8M14 20V8M19 20V4"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'
+};
+const icon = (name, size = 22, cls = "") => `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
+// Simplified state outlines for the "where you live" tiles (32px grid)
+const STATE_SHAPES = {
+  NSW: "M4 4H23L28 5L27 12L25 19L22 27L17 25L13 23L8 22L4 21Z",
+  VIC: "M3 7L8 10L14 8L20 11L29 16L26 19L19 20L14 23L10 21L4 22Z",
+  QLD: "M9 2L11.5 10L14 6L17 11L22 16L27 20L29 26L28 29H15V25H5V12H9Z",
+  WA: "M3 11L9 6L15 3L21 4V27L15 28L9 30L5 28L4 22L2 17Z",
+  SA: "M5 3H21V29H19L16 24L14 25L13 20L10 17L5 15Z",
+  TAS: "M5 7L11 10L17 8L24 6L26 13L24 21L19 27L15 26L11 22L7 15Z",
+  ACT: "M12 3L18 6L19 14L21 20L17 28L13 27L11 20L9 12Z",
+  NT: "M7 5L12 3L15 5L20 3L24 6V29H7Z"
+};
+const stateMap = (code) => `<svg class="map" viewBox="0 0 32 32" aria-hidden="true"><path d="${STATE_SHAPES[code]}" fill="currentColor"/></svg>`;
+const wordmark = `<span class="brandmark" aria-label="The Solar Standard"><span class="bm-top" aria-hidden="true">The Solar</span><span class="bm-bot" aria-hidden="true">Standard<i class="bm-slash"></i></span></span>`;
 
 // Structured data shared by every indexable page, so search engines and AI answers know who runs the site
 const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
@@ -45,7 +74,7 @@ const reviewedLine = () => `<p class="small muted">Reviewed by ${esc(brand.revie
 const sourcesBlock = (keys) => keys && keys.length ? `<h2>Sources</h2><ul class="small">${keys.map((k) => officialSources[k]).map((x) => `<li><a href="${x.url}" rel="noopener" target="_blank">${esc(x.title)}</a></li>`).join("")}</ul>` : "";
 const crumbsLd = (items) => ({ "@type": "BreadcrumbList", itemListElement: items.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: brand.domain + "/" + path })) });
 
-function layout({ path, title, description, body, landing = false, noindex = false, jsonld = "" }, L) {
+function layout({ path, title, description, body, landing = false, home = false, noindex = false, jsonld = "" }, L) {
   const canonical = brand.domain + "/" + path;
   const pixel = brand.metaPixelId && !PREVIEW ? `<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${brand.metaPixelId}');fbq('track','PageView');</script>` : "";
   const tagIds = [brand.googleTagId, brand.googleAdsId].filter(Boolean);
@@ -55,13 +84,16 @@ function layout({ path, title, description, body, landing = false, noindex = fal
   const head = landing
     ? `<header class="site-head lp-head"><div class="wrap"><span class="logo">${logo}${wordmark}</span><span class="small muted">Questions? <b>${esc(brand.phone)}</b></span></div></header>`
     : `<header class="site-head"><div class="wrap"><a class="logo" href="${L("")}">${logo}${wordmark}</a>
-      <nav class="nav" aria-label="Main"><a href="${L("rebates/")}">Rebates</a><a href="${L("tools/")}">Calculators</a><a href="${L("guides/")}">Guides</a><a href="${L("the-standard/")}">The Standard</a><a href="${L("how-it-works/")}">How it works</a><a class="btn btn-small" href="${L("rebate-quiz/")}" data-keep-tags>See my rebate</a></nav></div></header>`;
+      <nav class="nav" aria-label="Main"><div class="nav-item"><a href="${L("rebates/")}">Rebates</a><div class="dropdown"><ul><li><a href="${L("rebates/")}">All rebates</a></li>${CODES.map((c) => `<li><a href="${L("rebates/" + stateInfo[c].slug + "/")}">${R.states[c]}</a></li>`).join("")}</ul></div></div><div class="nav-item"><a href="${L("tools/")}">Calculators</a><div class="dropdown"><ul><li><a href="${L("tools/stc-calculator/")}">STC rebate calculator</a></li><li><a href="${L("tools/battery-rebate-calculator/")}">Battery rebate calculator</a></li><li><a href="${L("tools/solar-savings-calculator/")}">Solar savings calculator</a></li></ul></div></div><a href="${L("guides/")}">Guides</a><a href="${L("the-standard/")}">The Standard</a><a href="${L("how-it-works/")}">How it works</a><a class="btn btn-small" href="${L("rebate-quiz/")}" data-keep-tags>See my rebate ${icon("arrow", 16)}</a></nav></div></header>`;
   const foot = `<footer class="site-foot"><div class="wrap">
-    ${landing ? "" : `<div><h2>Rebates</h2><ul>${CODES.map((c) => `<li><a href="${L("rebates/" + stateInfo[c].slug + "/")}">${R.states[c]}</a></li>`).join("")}</ul></div>
+    <div class="foot-top"><span class="logo">${wordmark}</span><a class="foot-mail" href="mailto:${esc(brand.email)}">${icon("mail", 20)}${esc(brand.email)}</a><p class="foot-about">${esc(brand.name)} is a solar and battery rebate information and marketing platform. We are not a retailer, installer or reseller.</p></div>
+    <div class="foot-cols">${landing ? "" : `<div><h2>Rebates</h2><ul>${CODES.map((c) => `<li><a href="${L("rebates/" + stateInfo[c].slug + "/")}">${R.states[c]}</a></li>`).join("")}</ul></div>
     <div><h2>Calculators</h2><ul><li><a href="${L("tools/stc-calculator/")}">STC rebate calculator</a></li><li><a href="${L("tools/battery-rebate-calculator/")}">Battery rebate calculator</a></li><li><a href="${L("tools/solar-savings-calculator/")}">Solar savings calculator</a></li></ul></div>
     <div><h2>Guides</h2><ul>${guides.map((g) => `<li><a href="${L("guides/" + g.slug + "/")}">${esc(g.short)}</a></li>`).join("")}</ul></div>`}
     <div><h2>${esc(brand.name)}</h2><ul><li><a href="${L("the-standard/")}">The Solar Standard checklist</a></li><li><a href="${L("how-it-works/")}">How it works</a></li><li><a href="${L("privacy/")}">Privacy policy</a></li><li><a href="${L("collection-statement/")}">Collection statement</a></li><li><a href="${L("terms/")}">Terms of use</a></li>${brand.social?.facebook ? `<li><a href="${brand.social.facebook}" rel="me noopener" target="_blank">Facebook</a></li>` : ""}${brand.social?.instagram ? `<li><a href="${brand.social.instagram}" rel="me noopener" target="_blank">Instagram</a></li>` : ""}<li>${esc(brand.email)}</li></ul></div>
+    </div>
     <div class="foot-legal"><span>${esc(brand.name)} is operated by ${esc(brand.legalName)}, ABN ${esc(brand.abn)}. We are a marketing service, not a solar retailer or installer. Quotes and installations are provided by our installation partner, named in our collection statement.</span><span>The Solar Standard is a private business. It is not a government body and is not affiliated with or endorsed by Standards Australia. References to AS/NZS standards describe the requirements our installation partner commits to.</span><span>Rebate figures are estimates as at ${R.asAt}. Your installer confirms the exact amount after assessing your home.</span></div>
+    <div class="foot-base"><nav aria-label="Legal"><a href="${L("privacy/")}">Privacy Policy</a><a href="${L("collection-statement/")}">Collection Statement</a><a href="${L("terms/")}">Terms of Use</a></nav><span>&copy; ${new Date().getFullYear()} ${esc(brand.name)}. All rights reserved.</span></div>
   </div></footer>`;
   return `<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
@@ -70,10 +102,10 @@ function layout({ path, title, description, body, landing = false, noindex = fal
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">`}
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="website"><meta property="og:locale" content="en_AU"><meta property="og:url" content="${brand.domain}/${path}"><meta property="og:site_name" content="${esc(brand.name)}"><meta property="og:image" content="${brand.domain}/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap"></noscript>
 <link rel="stylesheet" href="${L.root}assets/site.css">
 ${noindex ? "" : SITE_LD}${jsonld}${pixel}${gtag}
-</head><body${landing ? ' class="lp"' : ""}>
+</head><body${landing ? ' class="lp"' : home ? ' class="home"' : ""}>
 <a class="skip" href="#main">Skip to content</a>
 ${head}
 <main id="main" tabindex="-1">${body}</main>
@@ -110,31 +142,34 @@ function exampleTable(code) {
 }
 
 // ---------- pages ----------
+const HOME_STD = [["award", "Accredited installer."], ["layers", "Approved products."], ["hardhat", "Installed to Australian standards."], ["doc", "Itemised written quote."], ["shield", "A warranty you can use."], ["handshake", "No pressure."]];
+const HOME_GUIDES = [["solar-battery-price", "guide-1", "Battery prices in Australia: what to expect"], ["solar-panel-cost", "guide-2", "How much do solar panels cost in Australia?"], ["solar-installation-process", "guide-3", "What to know about solar installation"], ["how-to-choose-a-home-battery", "guide-4", "Choosing the right battery"], ["battery-rebate-2027", "guide-5", "Battery rebates in 2027: what's changing?"]];
 page("", (L) => layout({
-  path: "", title: `${brand.name}: Solar & Battery Rebates ${R.yearOf(R.ymd())} by Postcode`, description: brand.tagline,
-  body: `<section class="hero"><div class="wrap"><div class="hero-copy">
-    ${countdown}
-    <h1>Hold your solar quote to a higher standard</h1>
-    <p class="lead">See your federal and state rebates worked out for your postcode in about 60 seconds. Then our installation partner gives you a free, itemised written quote to The Solar Standard.</p>
-    ${trust}</div>${quizCard()}</div></section>
-  <section class="section band"><div class="wrap"><div class="section-head"><p class="eyebrow">How it works</p><h2>Three steps, one phone call</h2></div>
-    <ol class="steps"><li><h3>Check your rebate</h3><p class="muted">We work out your STC zone from your postcode and estimate the federal and state rebates on a system sized for your bill.</p></li>
-    <li><h3>One company calls you</h3><p class="muted">Your details go to our installation partner. Not three companies, not five.</p></li>
-    <li><h3>Get a written quote</h3><p class="muted">They call to confirm your roof and switchboard, then send a written quote with the rebates shown as line items. You decide in your own time.</p></li></ol></div></section>
-  <section class="section"><div class="wrap stack-lg">
-    <div class="stack"><div class="section-head"><p class="eyebrow">The Solar Standard</p><h2>Six things every solar quote should meet</h2><p class="muted">Use it on any quote, from us or anyone else.</p></div>
-      <ul class="std-list">${STANDARD.map((x) => `<li><h3>${esc(x.title)}</h3><p class="muted small">${esc(x.short)}</p></li>`).join("")}</ul>
-      <p><a href="${L("the-standard/")}">Read the full checklist</a></p></div>
-    <div class="stack"><div class="section-head"><p class="eyebrow">Rebates by state</p><h2>What's on offer where you live</h2><p class="muted">The federal rebates apply everywhere. Victoria and WA add their own on top, and Queensland has a solar rebate for landlords.</p></div>
-      <div class="statebar">${CODES.map((c) => `<a href="${L("rebates/" + stateInfo[c].slug + "/")}">${c}</a>`).join("")}</div></div>
-    <div class="stack"><div class="section-head"><p class="eyebrow">Calculators</p><h2>Run the numbers yourself</h2></div>
-      <div class="tiles">
-        <a class="tile" href="${L("tools/stc-calculator/")}"><h3>STC rebate calculator</h3><p class="muted small">Certificates and dollars for your postcode and system size.</p></a>
-        <a class="tile" href="${L("tools/battery-rebate-calculator/")}"><h3>Battery rebate calculator</h3><p class="muted small">The federal tiers, the 1 January step-down and WA's top-up.</p></a>
-        <a class="tile" href="${L("tools/solar-savings-calculator/")}"><h3>Solar savings calculator</h3><p class="muted small">Yearly savings and payback from your power bill.</p></a></div></div>
-    <div class="stack"><div class="section-head"><p class="eyebrow">Guides</p><h2>Know what you're signing</h2></div>
-      <div class="tiles">${guides.filter((g) => !g.faq).map((g) => `<a class="tile" href="${L("guides/" + g.slug + "/")}"><h3>${esc(g.title)}</h3><p class="muted small">${esc(g.description)}</p></a>`).join("")}</div><p><a href="${L("guides/")}">Rebate questions answered for every state</a></p></div>
-  </div></section>`
+  path: "", home: true, title: `${brand.name}: Solar & Battery Rebates ${R.yearOf(R.ymd())} by Postcode`, description: brand.tagline,
+  body: `<section class="h-hero"><img class="h-hero-img" src="${L.root}assets/img/hero.jpg" alt="" width="1024" height="788" fetchpriority="high"><div class="wrap"><div class="h-hero-copy">
+    <p class="eyebrow">Australia's solar rebate platform</p>
+    <h1 class="disp">Hold your solar quote to a higher <em>standard.</em></h1>
+    <p class="lead">Find out what solar and battery rebates you're eligible for in seconds and receive a tailored written quote.</p>
+    <form class="pc-form" action="${L("rebate-quiz/")}" method="get" data-pc-form novalidate><label>${icon("pin", 20)}<span class="hp">Postcode</span><input name="postcode" inputmode="numeric" autocomplete="postal-code" maxlength="4" pattern="\\d{4}" placeholder="Enter your postcode" aria-describedby="pc-err"></label><button class="btn" type="submit">See my rebate ${icon("arrow", 18)}</button></form>
+    <p class="pc-err" id="pc-err" role="alert"></p>
+    <ul class="h-trust"><li>${icon("bolt", 26)}<span>Takes about<br>60 seconds.</span></li><li>${icon("users", 26)}<span>One company<br>contacts you, not five.</span></li><li>${icon("shield", 26)}<span>Quotes held to<br>The Solar Standard.</span></li></ul>
+  </div></div></section>
+  <section class="h-band h-steps-band"><div class="wrap"><div class="h-head"><p class="eyebrow">How it works</p><h2 class="disp">Three steps, <em>one phone call.</em></h2></div>
+    <ol class="h-steps"><li><span class="n">1</span><h3>Check your rebate.</h3><p>Enter a few details to see what you're eligible for.</p></li>
+    <li><span class="n">2</span><h3>One company calls you.</h3><p>Discuss your needs and confirm your options.</p></li>
+    <li><span class="n">3</span><h3>Get a written quote.</h3><p>A clear, tailored quote held to The Solar Standard.</p></li></ol></div></section>
+  <section class="h-band h-std-band"><div class="wrap"><div class="h-head"><p class="eyebrow">The Solar Standard</p><h2 class="disp">Six things every solar quote <em>should meet.</em></h2></div>
+    <ul class="h-std-grid">${HOME_STD.map(([ic, t]) => `<li>${icon(ic, 34)}<span>${t}</span></li>`).join("")}</ul>
+    <p class="h-std-more"><a class="h-link" href="${L("the-standard/")}">Read the full checklist ${icon("arrow", 16)}</a></p></div></section>
+  <section class="h-band h-states-band"><img class="coast" src="${L.root}assets/img/coast.jpg" alt="" loading="lazy" width="1260" height="174"><div class="wrap"><div class="h-head"><p class="eyebrow">Rebates by state</p><h2 class="disp">What's on offer <em>where you live.</em></h2><p>Rebates, eligibility and offers differ across Australia. Select your state or territory to see what's available.</p></div>
+    <div class="state-grid">${["NSW", "VIC", "QLD", "WA", "SA", "TAS", "ACT", "NT"].filter((c) => stateInfo[c]).map((c) => `<a class="state-tile" href="${L("rebates/" + stateInfo[c].slug + "/")}" aria-label="${R.states[c]} rebates">${stateMap(c)}<span>${c} ${icon("arrow", 18)}</span></a>`).join("")}</div></div></section>
+  <section class="h-band h-calc-band"><div class="wrap"><div class="h-head"><p class="eyebrow">Calculators</p><h2 class="disp">Run the numbers <em>yourself.</em></h2><p>Quick, free calculators to estimate your rebates, system costs and potential savings.</p></div>
+    <div class="calc-cards">
+      <a class="calc-card" href="${L("tools/stc-calculator/")}"><img src="${L.root}assets/img/calc-stc.jpg" alt="" loading="lazy"><span>${icon("coins", 26, "ic")}<b>STC Rebate Calculator ${icon("arrow", 18)}</b></span></a>
+      <a class="calc-card" href="${L("tools/battery-rebate-calculator/")}"><img src="${L.root}assets/img/calc-battery.jpg" alt="" loading="lazy"><span>${icon("bolt", 26, "ic")}<b>Battery Rebate Calculator ${icon("arrow", 18)}</b></span></a>
+      <a class="calc-card" href="${L("tools/solar-savings-calculator/")}"><img src="${L.root}assets/img/calc-savings.jpg" alt="" loading="lazy"><span>${icon("bars", 26, "ic")}<b>Solar Savings Calculator ${icon("arrow", 18)}</b></span></a></div></div></section>
+  <section class="h-band h-guides-band"><div class="wrap"><div class="h-head"><p class="eyebrow">Education &amp; guides</p><h2 class="disp">Know what <em>you're signing.</em></h2><p>Clear, practical guides to help you understand rebates, batteries, system sizing and more before you decide.</p><p><a class="h-link" href="${L("guides/")}">All guides ${icon("arrow", 16)}</a></p></div>
+    <div class="guide-cards">${HOME_GUIDES.map(([slug, img, label]) => guides.find((g) => g.slug === slug) && `<a class="guide-card" href="${L("guides/" + slug + "/")}"><img src="${L.root}assets/img/${img}.jpg" alt="" loading="lazy" width="342" height="222"><div><h3>${esc(label)}</h3>${icon("arrow", 18)}</div></a>`).filter(Boolean).join("")}</div></div></section>`
 }, L));
 
 page("rebate-quiz/", (L) => layout({

@@ -47,11 +47,20 @@
     else el.closest(".countdown") && (el.closest(".countdown").hidden = true);
   });
 
+  /* ---------- Home page postcode box: check it before going to the quiz ---------- */
+  $$("[data-pc-form]").forEach(function (f) {
+    var inp = f.querySelector("input"), err = $("#pc-err");
+    inp.addEventListener("input", function () { inp.value = inp.value.replace(/\D/g, "").slice(0, 4); if (err) err.textContent = ""; });
+    f.addEventListener("submit", function (e) {
+      if (!R.stateFromPostcode(inp.value)) { e.preventDefault(); if (err) err.textContent = "Enter a 4-digit Australian postcode."; inp.focus(); }
+    });
+  });
+
   /* ---------- The rebate quiz ---------- */
   var STEPS = [
     { id: "product", q: "What are you looking to install?", hint: "We'll match the rebates to what you want.", options: [
       ["both", "Solar and a battery", "The biggest combined rebate"], ["battery", "A battery", "I already have solar"], ["solar", "Solar panels", "No battery for now"]] },
-    { id: "postcode", q: "What's your postcode?", hint: "Rebates depend on your STC zone and state.", input: true },
+    { id: "postcode", q: "What's your postcode?", hint: "Rebates depend on your STC zone and state.", input: true, skip: function (d) { return !!d.postcodeFromHome; } },
     { id: "ownership", q: "Do you own the home?", hint: "The rebate and the install need the owner's sign-off.", options: [
       ["owner-occupier", "I own it and live in it"], ["landlord", "I own it and rent it out"], ["renter", "I'm renting"], ["business", "It's a business premises"]] },
     { id: "bill", q: "Roughly how much is your power bill each quarter?", hint: "A guess is fine. This sets the system size we estimate on.", cols: true, options: [
@@ -73,6 +82,10 @@
     var preset = root.getAttribute("data-product");
     var presetState = root.getAttribute("data-state");
     if (presetState) this.presetState = presetState;
+    // Postcode entered in the home page hero arrives as ?postcode=; skip asking for it again
+    var pc = (new URLSearchParams(location.search).get("postcode") || "").replace(/\D/g, "").slice(0, 4);
+    var pcState = pc.length === 4 && R.stateFromPostcode(pc);
+    if (pcState) { this.data.postcode = pc; this.data.state = pcState; this.data.postcodeFromHome = true; }
     this.history = [];
     this.i = 0;
     if (preset) { this.data.product = preset; this.i = 1; }
