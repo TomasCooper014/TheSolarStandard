@@ -18,6 +18,10 @@ mkdirSync(OUT, { recursive: true });
 cpSync("src/assets", join(OUT, "assets"), { recursive: true });
 
 function page(path, render) { pages.push({ path, render }); }
+// Version tag on CSS and JS links, from their contents, so browsers fetch new files after each change
+// instead of using a cached copy (assets are cached for an hour).
+import { createHash } from "node:crypto";
+const V = createHash("sha1").update(["site.css", "site.js", "rebates.js"].map((f) => readFileSync(join("src/assets", f))).join("")).digest("hex").slice(0, 8);
 
 // ---------- helpers ----------
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -103,7 +107,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="website"><meta property="og:locale" content="en_AU"><meta property="og:url" content="${brand.domain}/${path}"><meta property="og:site_name" content="${esc(brand.name)}"><meta property="og:image" content="${brand.domain}/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap"></noscript>
-<link rel="stylesheet" href="${L.root}assets/site.css">
+<link rel="stylesheet" href="${L.root}assets/site.css?v=${V}">
 ${noindex ? "" : SITE_LD}${jsonld}${pixel}${gtag}
 </head><body${landing ? ' class="lp"' : home ? ' class="home"' : ""}>
 <a class="skip" href="#main">Skip to content</a>
@@ -111,7 +115,7 @@ ${head}
 <main id="main" tabindex="-1">${body}</main>
 ${foot}
 <script>window.SITE=${JSON.stringify(site)};</script>
-<script src="${L.root}assets/rebates.js"></script><script src="${L.root}assets/site.js"></script>
+<script src="${L.root}assets/rebates.js?v=${V}"></script><script src="${L.root}assets/site.js?v=${V}"></script>
 </body></html>`;
 }
 
