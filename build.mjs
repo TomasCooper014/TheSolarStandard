@@ -79,7 +79,11 @@ const reviewedLine = () => `<p class="small muted">Reviewed by ${esc(brand.revie
 const sourcesBlock = (keys) => keys && keys.length ? `<h2>Sources</h2><ul class="small">${keys.map((k) => officialSources[k]).map((x) => `<li><a href="${x.url}" rel="noopener" target="_blank">${esc(x.title)}</a></li>`).join("")}</ul>` : "";
 const crumbsLd = (items) => ({ "@type": "BreadcrumbList", itemListElement: items.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: brand.domain + "/" + path })) });
 
-function layout({ path, title, description, body, landing = false, home = false, noindex = false, jsonld = "" }, L) {
+function layout({ path, title: rawTitle, description, body, landing = false, home = false, noindex = false, jsonld = "" }, L) {
+  // Google shows about 60 characters of a title. Keep the " | brand" suffix only when the whole
+  // title still fits, so long page titles (state names, guides) aren't cut off mid-word.
+  const suffix = ` | ${brand.name}`;
+  const title = rawTitle.endsWith(suffix) && rawTitle.length > 60 ? rawTitle.slice(0, -suffix.length) : rawTitle;
   const canonical = brand.domain + "/" + path;
   const pixel = brand.metaPixelId && !PREVIEW ? `<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${brand.metaPixelId}');fbq('track','PageView');</script>` : "";
   const tagIds = [brand.googleTagId, brand.googleAdsId].filter(Boolean);
