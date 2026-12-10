@@ -314,10 +314,10 @@
     var win = R.batteryWindows.filter(function (w) { return w.id === $("#bat-window", root).value; })[0];
     var wa = $("#bat-wa", root).value;
     setOut(root, "kwh", kwh.toFixed(1) + " kWh");
-    var n = R.batteryStcs(kwh, win.factor), fed = n * R.stcPrice, st = R.waBattery(kwh, wa);
+    var n = R.batteryStcs(kwh, win), fed = n * R.stcPrice, st = R.waBattery(kwh, wa);
     setOut(root, "fed", R.money(fed)); setOut(root, "state", st ? R.money(st) : "$0");
     setOut(root, "total", R.money(fed + st)); setOut(root, "perkwh", R.money((fed + st) / kwh) + " per kWh");
-    setOut(root, "working", n + " certificates (" + win.factor + " per kWh on the first 14 kWh, 60% to 28 kWh, 15% to 50 kWh) × " + R.stcLabel);
+    setOut(root, "working", win.factor > 0 ? n + " certificates (" + win.factor + " per kWh on the first 14 kWh, " + Math.round(win.mid * 100) + "% to " + win.midTo + " kWh" + (win.top > 0 ? ", " + Math.round(win.top * 100) + "% to " + win.cap + " kWh" : ", nothing above " + win.cap + " kWh") + ") × " + R.stcLabel : "The program closes to installs from 1 January 2030");
   });
 
   bindCalc("calc-savings", function (root) {
@@ -335,7 +335,7 @@
     var zone = st === "VIC" || st === "TAS" ? 4 : st === "NT" ? 2 : 3;
     var year = Math.min(Math.max(R.yearOf(R.ymd()), 2026), 2030);
     var solarCost = kw * 1000 - R.solarStcs(kw, zone, year) * R.stcPrice;
-    var batCost = battery ? 13.5 * 1050 - R.batteryStcs(13.5, R.currentWindow().factor) * R.stcPrice : 0;
+    var batCost = battery ? 13.5 * 1050 - R.batteryStcs(13.5, R.currentWindow()) * R.stcPrice : 0;
     var cost = Math.max(0, solarCost + batCost);
     setOut(root, "gen", Math.round(gen).toLocaleString("en-AU") + " kWh");
     setOut(root, "saving", R.money(saving));
