@@ -8,7 +8,7 @@ const WA = { synergy: { rate: 130, cap: 1300 }, horizon: { rate: 380, cap: 3800 
 // Answer-first questions. The same list feeds the page and its FAQPage data.
 export const waBatteryFaq = ({ R, money }) => {
   const now = R.currentWindow(), next = R.nextWindow(now) || now;
-  const f10 = R.batteryStcs(10, now.factor) * R.stcPrice;
+  const f10 = R.batteryStcs(10, now) * R.stcPrice;
   return [
     ["How much is the WA battery rebate?",
      `Synergy customers get $${WA.synergy.rate} per kWh of usable battery capacity, up to $${WA.synergy.cap.toLocaleString("en-AU")}. Horizon Power customers in regional and remote WA get $${WA.horizon.rate} per kWh, up to $${WA.horizon.cap.toLocaleString("en-AU")}. The cap is reached at 10 kWh, and the battery must be at least 5 kWh.`],
@@ -37,7 +37,7 @@ export const waBatteryGuide = {
   html: ({ R, money, L }) => {
     const now = R.currentWindow(), next = R.nextWindow(now) || now;
     const until = R.longDate(now.to), step = R.longDate(R.addDays(now.to, 1));
-    const fed = (k, w) => R.batteryStcs(k, w.factor) * R.stcPrice;
+    const fed = (k, w) => R.batteryStcs(k, w) * R.stcPrice;
     const sizes = [5, 10, 13.5, 20];
     const rows = sizes.map((k) => `<tr><td>${k} kWh</td><td class="num mono">${money(fed(k, now))}</td><td class="num mono">${money(fed(k, now) + R.waBattery(k, "synergy"))}</td><td class="num mono">${money(fed(k, now) + R.waBattery(k, "horizon"))}</td><td class="num mono">${money(fed(k, next) + R.waBattery(k, "synergy"))}</td></tr>`).join("");
     const bp = marketPrices.batteryPerKwh;
@@ -53,12 +53,12 @@ export const waBatteryGuide = {
 <h2>Can I get both the WA and federal battery rebates?</h2>
 <p>Yes. The WA scheme is designed to sit on top of the federal program, and your battery vendor applies for both on your behalf. Here's what the two add up to at common sizes:</p>
 <div class="table-wrap"><table><thead><tr><th>Usable size</th><th>Federal only, installed by ${until}</th><th>Federal + WA (Synergy)</th><th>Federal + WA (Horizon Power)</th><th>Federal + WA (Synergy) from ${step}</th></tr></thead><tbody>${rows}</tbody></table></div>
-<p class="small muted">Federal figures use ${R.stcLabel} per certificate and the tiered rate: full rate on the first 14 kWh, 60% from 14 to 28 kWh. Certificate prices move, so your quote may differ slightly. The WA amounts are fixed.</p>
+<p class="small muted">Federal figures use ${R.stcLabel} per certificate and the tiered rate: full rate on the first 14 kWh, 60% from 14 to 28 kWh (30% from 1 March 2027, and only the first 25 kWh counts from 1 April 2027). Certificate prices move, so your quote may differ slightly. The WA amounts are fixed.</p>
 <p>The install date sets the federal rate, not the date you sign. A battery signed in December but installed in January gets ${next.factor} certificates per kWh instead of ${now.factor}. Try your own size in the <a href="${L("tools/battery-rebate-calculator/")}">battery rebate calculator</a>, which includes the WA scheme.</p>
 <h2>What a 20 kWh battery costs in WA</h2>
 <p>As a rough guide, batteries installed with solar sell for about ${money(bp.low)} to ${money(bp.high)} per usable kWh after the federal rebate, based on national market prices as at ${marketPrices.asAt}. That puts a 20 kWh battery around ${money(20 * bp.low)} to ${money(20 * bp.high)} before the WA rebate, and $1,300 less for a Synergy customer. Bigger batteries usually cost less per kWh, and adding a battery to existing solar usually costs more. See <a href="${L("guides/solar-battery-price/")}">solar battery prices in 2026</a> for the detail.</p>
 <h2>When does the WA battery rebate end?</h2>
-<p>There's no fixed end date. The WA Government increased the scheme from 20,000 to 100,000 rebates after the federal program started, and says it will run until all 100,000 have been given out, which it expects to be some time in 2027. The federal rebate is the one with set dates: it next drops on ${step}, then every 1 January and 1 July until 2030. See <a href="${L("guides/battery-rebate-2027/")}">what changes on 1 January 2027</a>.</p>
+<p>There's no fixed end date. The WA Government increased the scheme from 20,000 to 100,000 rebates after the federal program started, and says it will run until all 100,000 have been given out, which it expects to be some time in 2027. The federal rebate is the one with set dates: it next drops on ${step}, then again for bigger batteries on 1 March 2027, then every quarter from 1 April 2027 until it closes on 1 January 2030. See <a href="${L("guides/battery-rebate-2027/")}">the 2027 battery rebate changes</a>.</p>
 <h2>Who is eligible</h2>
 <ul>
 <li>You're 18 or over, an Australian permanent resident, and a Synergy or Horizon Power customer.</li>

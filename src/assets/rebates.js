@@ -1,13 +1,13 @@
 /*
  * Rebate maths shared by the browser (quiz + calculators) and the build.
  * Every number here is an assumption you can change in one place.
- * Figures checked 29 October 2026. Re-check each January and July.
+ * Figures checked 11 December 2026. Re-check each quarter (battery rate steps down quarterly from April 2027).
  */
 (function (root) {
   var R = {};
 
-  R.asAt = "12 November 2026";
-  R.asAtYmd = "2026-11-12"; // same date, for structured data and the sitemap
+  R.asAt = "11 December 2026";
+  R.asAtYmd = "2026-12-11"; // same date, for structured data and the sitemap
   R.stcPrice = 38.2; // $ per certificate, moves with the market. Shown as "assumed" on every estimate.
   R.stcLabel = "$" + R.stcPrice.toFixed(2);
 
@@ -16,20 +16,48 @@
   // Deeming years by install year (scheme ends 2030)
   R.deeming = { 2026: 5, 2027: 4, 2028: 3, 2029: 2, 2030: 1 };
 
-  // Cheaper Home Batteries: STCs per usable kWh, by install window.
-  // Legislated schedule from 1 May 2026 (Clean Energy Regulator). Dates are inclusive, AEST.
+  // Cheaper Home Batteries: STCs per usable kWh, by install window. Dates are inclusive, AEST.
+  // Each window also carries its size tiers:
+  //   mid = share of the rate for each kWh from 14 kWh up to `midTo`
+  //   top = share for each kWh above `midTo` up to `cap` (0 once the 25 kWh cap starts)
+  //   cap = usable kWh that earns anything. Batteries up to 100 kWh stay eligible.
+  // To 31 Dec 2026: legislated schedule from 1 May 2026 (Clean Energy Regulator).
+  // From 1 Jan 2027: changes announced by the Minister for Climate Change and Energy on
+  // 11 December 2026 (MYEFO). 14-28 kWh share halves from 1 Mar 2027; from 1 Apr 2027 only the
+  // first 25 kWh counts and the rate steps down every quarter; the program closes from 1 Jan 2030.
+  var OLD = { mid: 0.6, midTo: 28, top: 0.15, cap: 50 };
+  var MAR27 = { mid: 0.3, midTo: 28, top: 0.15, cap: 50 };
+  var NEW = { mid: 0.3, midTo: 25, top: 0, cap: 25 };
+  function win(id, label, from, to, factor, tiers) {
+    return { id: id, label: label, from: from, to: to, factor: factor, mid: tiers.mid, midTo: tiers.midTo, top: tiers.top, cap: tiers.cap };
+  }
   R.batteryWindows = [
-    { id: "2026", label: "Installed by 31 Dec 2026", from: "2026-05-01", to: "2026-12-31", factor: 6.8 },
-    { id: "2027h1", label: "Installed Jan to Jun 2027", from: "2027-01-01", to: "2027-06-30", factor: 5.7 },
-    { id: "2027h2", label: "Installed Jul to Dec 2027", from: "2027-07-01", to: "2027-12-31", factor: 5.2 },
-    { id: "2028h1", label: "Installed Jan to Jun 2028", from: "2028-01-01", to: "2028-06-30", factor: 4.6 },
-    { id: "2028h2", label: "Installed Jul to Dec 2028", from: "2028-07-01", to: "2028-12-31", factor: 4.1 },
-    { id: "2029h1", label: "Installed Jan to Jun 2029", from: "2029-01-01", to: "2029-06-30", factor: 3.6 },
-    { id: "2029h2", label: "Installed Jul to Dec 2029", from: "2029-07-01", to: "2029-12-31", factor: 3.1 },
-    { id: "2030h1", label: "Installed Jan to Jun 2030", from: "2030-01-01", to: "2030-06-30", factor: 2.6 },
-    { id: "2030h2", label: "Installed Jul to Dec 2030", from: "2030-07-01", to: "2030-12-31", factor: 2.1 }
+    win("2026", "Installed by 31 Dec 2026", "2026-05-01", "2026-12-31", 6.8, OLD),
+    win("2027jf", "Installed Jan to Feb 2027", "2027-01-01", "2027-02-28", 5.7, OLD),
+    win("2027mar", "Installed in Mar 2027", "2027-03-01", "2027-03-31", 5.7, MAR27),
+    win("2027q2", "Installed Apr to Jun 2027", "2027-04-01", "2027-06-30", 5.0, NEW),
+    win("2027q3", "Installed Jul to Sep 2027", "2027-07-01", "2027-09-30", 4.4, NEW),
+    win("2027q4", "Installed Oct to Dec 2027", "2027-10-01", "2027-12-31", 3.9, NEW),
+    win("2028q1", "Installed Jan to Mar 2028", "2028-01-01", "2028-03-31", 3.4, NEW),
+    win("2028q2", "Installed Apr to Jun 2028", "2028-04-01", "2028-06-30", 2.9, NEW),
+    win("2028q3", "Installed Jul to Sep 2028", "2028-07-01", "2028-09-30", 2.4, NEW),
+    win("2028q4", "Installed Oct to Dec 2028", "2028-10-01", "2028-12-31", 2.0, NEW),
+    win("2029q1", "Installed Jan to Mar 2029", "2029-01-01", "2029-03-31", 1.7, NEW),
+    win("2029q2", "Installed Apr to Jun 2029", "2029-04-01", "2029-06-30", 1.5, NEW),
+    win("2029q3", "Installed Jul to Sep 2029", "2029-07-01", "2029-09-30", 1.3, NEW),
+    win("2029q4", "Installed Oct to Dec 2029", "2029-10-01", "2029-12-31", 1.0, NEW)
   ];
+  R.batteryEnds = "2029-12-31"; // last install day; nothing from 1 January 2030
+  R.batteryAnnounced = "11 December 2026";
   R.batteryNextStep = "1 January 2027";
+
+  // Plain-English tier description for a window
+  R.tierText = function (w) {
+    if (w.top > 0) return "the first 14 kWh of usable capacity gets the full rate, each kWh from 14 to " + w.midTo + " gets " + Math.round(w.mid * 100) + "%, and each kWh from " + w.midTo + " to " + w.cap + " gets " + Math.round(w.top * 100) + "%";
+    return "the first 14 kWh of usable capacity gets the full rate, each kWh from 14 to " + w.cap + " gets " + Math.round(w.mid * 100) + "%, and nothing above " + w.cap + " kWh earns a rebate (batteries up to 100 kWh are still eligible)";
+  };
+  // What happens after today, in one or two sentences
+  R.scheduleText = "Under changes announced on " + R.batteryAnnounced + ", the share for each kWh from 14 to 28 halves from 60% to 30% on 1 March 2027; from 1 April 2027 only the first 25 kWh counts and the rate steps down every quarter instead of every six months; and the program closes to installs from 1 January 2030.";
 
   // Date helpers. Dates are "YYYY-MM-DD" strings so the browser and the build agree.
   R.ymd = function (d) {
@@ -43,6 +71,7 @@
     t.setUTCDate(t.getUTCDate() + days);
     return t.toISOString().slice(0, 10);
   };
+  // Window for an install date. null after the program closes.
   R.windowFor = function (ymd) {
     for (var i = 0; i < R.batteryWindows.length; i++) {
       var w = R.batteryWindows[i];
@@ -50,8 +79,9 @@
     }
     return ymd < R.batteryWindows[0].from ? R.batteryWindows[0] : null;
   };
-  R.currentWindow = function () { return R.windowFor(R.ymd()) || R.batteryWindows[R.batteryWindows.length - 1]; };
-  R.nextWindow = function (w) { var i = R.batteryWindows.indexOf(w); return i > -1 ? R.batteryWindows[i + 1] || null : null; };
+  R.closedWindow = { id: "closed", label: "Installed from 1 Jan 2030 (program closed)", from: "2030-01-01", to: "2099-12-31", factor: 0, mid: 0, midTo: 25, top: 0, cap: 25 };
+  R.currentWindow = function () { return R.windowFor(R.ymd()) || R.closedWindow; };
+  R.nextWindow = function (w) { var i = R.batteryWindows.indexOf(w); return i > -1 ? R.batteryWindows[i + 1] || R.closedWindow : null; };
   R.yearOf = function (ymd) { return parseInt(ymd.slice(0, 4), 10); };
   R.monthLabel = function (ymd) {
     var m = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -115,11 +145,16 @@
     return Math.floor(kw * r * d);
   };
 
-  R.batteryStcs = function (kwh, factor) {
-    var k = Math.min(Math.max(kwh || 0, 0), 50);
-    if (k < 5) return 0;
-    var weighted = Math.min(k, 14) + 0.6 * Math.max(0, Math.min(k, 28) - 14) + 0.15 * Math.max(0, k - 28);
-    return Math.floor(weighted * factor);
+  // Certificates for a battery. `w` is a window from batteryWindows (a bare number is read as a
+  // factor with the pre-2027 tiers). Eligible from 5 to 100 kWh usable; only `cap` kWh earn.
+  R.batteryStcs = function (kwh, w) {
+    if (typeof w === "number") w = { factor: w, mid: OLD.mid, midTo: OLD.midTo, top: OLD.top, cap: OLD.cap };
+    if (!w || !(w.factor > 0)) return 0;
+    var size = Math.max(kwh || 0, 0);
+    if (size < 5 || size > 100) return 0;
+    var k = Math.min(size, w.cap);
+    var weighted = Math.min(k, 14) + w.mid * Math.max(0, Math.min(k, w.midTo) - 14) + w.top * Math.max(0, k - w.midTo);
+    return Math.floor(weighted * w.factor);
   };
 
   R.waBattery = function (kwh, retailer) {
@@ -145,7 +180,7 @@
     var size = R.sizeForBill[o.bill] || R.sizeForBill["300-500"];
     var installDate = R.installDateFor(o.timeframe, o.today);
     var installYear = Math.min(Math.max(R.yearOf(installDate), 2026), 2030);
-    var win = R.windowFor(installDate) || R.batteryWindows[R.batteryWindows.length - 1];
+    var win = R.windowFor(installDate) || R.closedWindow;
     var lines = [];
     var wantSolar = o.product === "solar" || o.product === "both";
     var wantBattery = o.product === "battery" || o.product === "both";
@@ -154,7 +189,7 @@
       lines.push({ key: "stc", label: "Federal solar rebate (STCs)", detail: size.kw + " kW, zone " + zone + ", " + R.deeming[installYear] + " deeming years: " + s + " certificates at an assumed " + R.stcLabel, amount: s * R.stcPrice });
     }
     if (wantBattery) {
-      var b = R.batteryStcs(size.kwh, win.factor);
+      var b = R.batteryStcs(size.kwh, win);
       lines.push({ key: "chb", label: "Federal battery rebate", detail: size.kwh + " kWh battery, " + win.factor + " certificates per kWh (" + win.label + "): " + b + " certificates at an assumed " + R.stcLabel, amount: b * R.stcPrice });
     }
     if (state === "QLD" && wantSolar && o.ownership === "landlord" && o.existing !== "has-solar") {
@@ -174,7 +209,7 @@
     if (nowWin && nowWin !== win && (wantSolar || wantBattery)) {
       var nowYear = R.yearOf(today);
       var gain = 0;
-      if (wantBattery) gain += (R.batteryStcs(size.kwh, nowWin.factor) - R.batteryStcs(size.kwh, win.factor)) * R.stcPrice;
+      if (wantBattery) gain += (R.batteryStcs(size.kwh, nowWin) - R.batteryStcs(size.kwh, win)) * R.stcPrice;
       if (wantSolar && zone) gain += (R.solarStcs(size.kw, zone, nowYear) - R.solarStcs(size.kw, zone, installYear)) * R.stcPrice;
       if (gain > 0) earlier = { by: nowWin.to, gain: gain };
     }
