@@ -59,6 +59,9 @@ export const officialSources = {
   vicSolarHomes: { title: "Solar Victoria: Solar panel (PV) rebate", url: "https://www.solar.vic.gov.au/solar-panel-rebate" },
   vicBatteryLoans: { title: "Solar Victoria: Solar battery loans (closed)", url: "https://www.solar.vic.gov.au/solar-battery-loan" },
   saReps: { title: "SA Government: Retailer Energy Productivity Scheme (REPS)", url: "https://www.energymining.sa.gov.au/consumers/energy-advisory-service/energy-saving-rebates" },
+  // Checked 9 December 2026
+  saHbsClosed: { title: "SA Government: The Home Battery Scheme is closed", url: "https://energymining.sa.gov.au/consumers/hbs-closed" },
+  saRepsVpp: { title: "ESCOSA: REPS virtual power plant activity for residential customers", url: "https://www.escosa.sa.gov.au/industry/reps/residential-activities/activity-vpp-residential" },
   // Market price sources for the cost guides (not official; checked 13 November 2026)
   priceGridly: { title: "Gridly: Solar panel cost Australia 2026", url: "https://www.gridly.com.au/blog/solar-panel-cost-australia-2026" },
   priceSolarx: { title: "SolarX Energy: Solar installation cost in Australia, 2026 homeowner guide", url: "https://solarxenergy.com.au/solar-installation-cost-in-australia-2026-homeowner-guide/" },
@@ -135,8 +138,9 @@ export const stateInfo = {
   SA: {
     slug: "sa", zone: 3, short: "", city: "Adelaide", note: "Adelaide and most of settled South Australia are STC zone 3.",
     extras: [
-      { title: "Federal rebates come off the price", body: "South Australian homes get the federal STC rebate on solar and the Cheaper Home Batteries rebate on a battery, both taken off the installer's price. The state's Home Battery Scheme has closed." },
-      { title: "REPS virtual power plant incentive", body: "Under the state's Retailer Energy Productivity Scheme (REPS), some households can get an extra incentive for connecting a battery to an approved virtual power plant. It's offered through energy retailers and VPP operators, the amount depends on the provider and the battery, eligibility rules apply, and it's paid after the VPP connection is approved, not taken off the quote. Your installer can tell you which VPPs your battery can join." }
+      { title: "Is there an SA battery scheme in 2026?", body: "Not a state rebate. The South Australian Government's Home Battery Scheme is closed and isn't taking new applications, so the subsidy amounts you may still see quoted online no longer apply. A battery in SA now gets the federal Cheaper Home Batteries rebate, which works the same as in every other state and comes off the installer's price, plus, for some households, the REPS virtual power plant incentive explained below." },
+      { title: "Federal rebates come off the price", body: "South Australian homes get the federal STC rebate on solar and the Cheaper Home Batteries rebate on a battery, both taken off the installer's price. You don't apply for either yourself: you assign the certificates to the installer, who claims them." },
+      { title: "REPS virtual power plant incentive", body: "Under the state's Retailer Energy Productivity Scheme (REPS), approved energy retailers and their activity providers can offer an incentive for connecting a new or existing battery to an approved virtual power plant (VPP). It can generally be claimed once per property. The amount isn't set by the government: it depends on the provider and the battery, eligibility rules apply, and it's paid after the VPP connection is approved, not taken off the quote. Your installer can tell you which VPPs your battery can join." }
     ]
   },
   TAS: {
