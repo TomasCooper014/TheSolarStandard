@@ -29,7 +29,7 @@ export const waBatteryGuide = {
   slug: "wa-battery-rebate",
   short: "WA battery rebate",
   title: "WA battery rebate: how the state and federal rebates stack",
-  seoTitle: "WA Battery Rebate 2026: Synergy & Horizon Power Guide",
+  seoTitle: "WA Battery Rebate: How Much You Can Get",
   description: "What the WA Residential Battery Scheme pays Synergy and Horizon Power customers, how it stacks with the federal rebate, the VPP rule and when it ends.",
   published: "2026-12-03",
   sources: ["waBattery", "waBatteryRules", "waBatteryQa", "batteries", "priceSolax", "priceSolarCalc"],
