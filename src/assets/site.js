@@ -342,4 +342,35 @@
     setOut(root, "cost", R.money(cost));
     setOut(root, "payback", saving > 0 ? (cost / saving).toFixed(1) + " years" : "–");
   });
+
+  /* ---------- Calculators: link on to the matching state page, WA guide and quiz ---------- */
+  // One line above the quote callout. It's made once, then only its text and address change.
+  function calcLink(root, before, path, text) {
+    var p = $("[data-calc-link]", root);
+    if (!p) {
+      p = document.createElement("p");
+      p.className = "small"; p.setAttribute("data-calc-link", "");
+      p.appendChild(document.createElement("span")); p.appendChild(document.createElement("a"));
+      var box = $(".callout", root); box.parentNode.insertBefore(p, box);
+    }
+    p.hidden = !path;
+    if (!path) return;
+    $("span", p).textContent = before + " ";
+    var a = $("a", p); a.textContent = text; a.href = link(path);
+  }
+  function stateLink(root, st) {
+    calcLink(root, "Rebates where you live:", st && "rebates/" + st.toLowerCase() + "/", st && R.states[st] + " solar and battery rebates");
+  }
+
+  bindCalc("calc-stc", function (root) {
+    var inp = $("#stc-postcode", root), st = R.stateFromPostcode(inp.value);
+    stateLink(root, st);
+    // Carry a postcode the visitor typed into the quiz so it isn't asked twice. The sample one is never carried.
+    var typed = st && inp.value !== inp.defaultValue;
+    $(".callout a", root).href = link("rebate-quiz/") + (typed ? "?postcode=" + encodeURIComponent(inp.value) : "");
+  });
+  bindCalc("calc-battery", function (root) {
+    calcLink(root, $("#bat-wa", root).value ? "Eligibility and how to claim:" : "Live in WA?", "guides/wa-battery-rebate/", "How the WA and federal battery rebates stack");
+  });
+  bindCalc("calc-savings", function (root) { stateLink(root, $("#sav-state", root).value); });
 })();
