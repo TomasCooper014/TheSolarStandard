@@ -128,21 +128,21 @@ const trust = `<ul class="trust"><li>Takes about 60 seconds</li><li>One company 
 function examples(code) {
   const zone = code === "VIC" || code === "TAS" ? 4 : code === "NT" ? 2 : 3;
   const s66 = R.solarStcs(6.6, zone, 2026), s10 = R.solarStcs(10, zone, 2026), s133 = R.solarStcs(13.3, zone, 2026);
-  const f = R.batteryWindows[0].factor, f2 = R.batteryWindows[1].factor;
+  const f = R.batteryWindows[0], f2 = R.batteryWindows[1], f3 = R.batteryWindows[3];
   const b10 = R.batteryStcs(10, f), b135 = R.batteryStcs(13.5, f), b20 = R.batteryStcs(20, f);
   return { zone, rows: [
     ["6.6 kW solar", s66, s66 * R.stcPrice],
     ["10 kW solar", s10, s10 * R.stcPrice],
     ["13.3 kW solar", s133, s133 * R.stcPrice],
-    ["10 kWh battery", b10, b10 * R.stcPrice, R.batteryStcs(10, f2) * R.stcPrice],
-    ["13.5 kWh battery", b135, b135 * R.stcPrice, R.batteryStcs(13.5, f2) * R.stcPrice],
-    ["20 kWh battery", b20, b20 * R.stcPrice, R.batteryStcs(20, f2) * R.stcPrice]
+    ["10 kWh battery", b10, b10 * R.stcPrice, R.batteryStcs(10, f2) * R.stcPrice, R.batteryStcs(10, f3) * R.stcPrice],
+    ["13.5 kWh battery", b135, b135 * R.stcPrice, R.batteryStcs(13.5, f2) * R.stcPrice, R.batteryStcs(13.5, f3) * R.stcPrice],
+    ["20 kWh battery", b20, b20 * R.stcPrice, R.batteryStcs(20, f2) * R.stcPrice, R.batteryStcs(20, f3) * R.stcPrice]
   ] };
 }
 function exampleTable(code) {
   const ex = examples(code);
-  return `<div class="table-wrap"><table><caption class="hp">Federal rebate by system size</caption><thead><tr><th>System</th><th class="num">Certificates</th><th class="num">Rebate if installed in 2026</th><th class="num">Battery, Jan to Jun 2027</th></tr></thead><tbody>
-  ${ex.rows.map((r) => `<tr><td>${r[0]}</td><td class="num mono">${r[1]}</td><td class="num mono">${money(r[2])}</td><td class="num mono">${r[3] != null ? money(r[3]) : "<span class='muted'>steps down 1 Jan</span>"}</td></tr>`).join("")}
+  return `<div class="table-wrap"><table><caption class="hp">Federal rebate by system size</caption><thead><tr><th>System</th><th class="num">Certificates</th><th class="num">Rebate if installed in 2026</th><th class="num">Battery, Jan to Feb 2027</th><th class="num">Battery, Apr to Jun 2027</th></tr></thead><tbody>
+  ${ex.rows.map((r) => `<tr><td>${r[0]}</td><td class="num mono">${r[1]}</td><td class="num mono">${money(r[2])}</td><td class="num mono">${r[3] != null ? money(r[3]) : "<span class='muted'>steps down 1 Jan</span>"}</td><td class="num mono">${r[4] != null ? money(r[4]) : "<span class='muted'>steps down 1 Jan</span>"}</td></tr>`).join("")}
   </tbody></table></div><p class="small muted">STC zone ${ex.zone}, ${R.stcLabel} per certificate. Solar uses a ${R.deeming[2026]}-year deeming period for 2026 installs (${R.deeming[2027]} years in 2027).</p>`;
 }
 
@@ -193,7 +193,7 @@ for (const code of CODES) {
     description: `Check your ${R.states[code]} solar and battery rebates and get one free quote from an accredited local installer.`,
     body: `<section class="hero"><div class="wrap"><div class="hero-copy">${countdown}
       <h1>${R.states[code]} homeowners: see your solar and battery rebate</h1>
-      <p class="lead">A typical 10 kWh battery attracts about <b class="mono">${money(R.batteryStcs(10, R.currentWindow().factor) * R.stcPrice)}</b> in federal rebate if it's installed by ${R.longDate(R.currentWindow().to)}.${code === "VIC" ? " Victoria adds up to $1,400 on solar panels." : code === "WA" ? " WA adds up to $1,300, or $3,800 with Horizon Power." : ""}</p>
+      <p class="lead">A typical 10 kWh battery attracts about <b class="mono">${money(R.batteryStcs(10, R.currentWindow()) * R.stcPrice)}</b> in federal rebate if it's installed by ${R.longDate(R.currentWindow().to)}.${code === "VIC" ? " Victoria adds up to $1,400 on solar panels." : code === "WA" ? " WA adds up to $1,300, or $3,800 with Horizon Power." : ""}</p>
       ${trust}</div>${quizCard(`data-state="${code}"`)}</div></section>
     <section class="section band"><div class="wrap stack-lg">
       <div class="section-head"><h2>What happens after you finish</h2></div>
@@ -209,7 +209,7 @@ function landingFaq(code) {
     ["Is this a government website?", `No. ${brand.name} is a private marketing service. The rebates are real government programs, and your installer applies them to your quote as a discount.`],
     ["Do I have to apply for the rebate myself?", "No. The federal solar and battery rebates come off the installer's price as a point-of-sale discount. State rebates such as Solar Homes in Victoria have their own application, which the installer helps with. Queensland's Supercharged Solar for Renters is for landlords only, and the landlord applies to the Queensland Government before the install."],
     ["How many companies will call me?", `One. Your details go only to our installation partner.`],
-    ["Does the battery rebate end soon?", `No. It steps down on ${nextStep} and keeps stepping down every six months until it ends in 2030. What counts is when the battery is installed, not when you sign.`]
+    ["Does the battery rebate end soon?", `Not yet. It steps down on ${nextStep}, cuts back for batteries over 14 kWh on 1 March 2027, then steps down every quarter from 1 April 2027 until it closes to installs on 1 January 2030. What counts is when the battery is installed, not when you sign.`]
   ];
 }
 
@@ -228,7 +228,7 @@ for (const code of CODES) {
   const s = stateInfo[code];
   const faq = [
     [`What rebates can I get in ${R.states[code]}?`, `The federal solar rebate (STCs) and the federal Cheaper Home Batteries rebate apply everywhere. ${s.extras.map((e) => e.title + ": " + e.body).join(" ")}`],
-    ["When does the battery rebate drop?", `The battery rebate steps down on ${nextStep}, from ${R.currentWindow().factor} to ${(R.nextWindow(R.currentWindow()) || R.currentWindow()).factor} certificates per kWh, and keeps stepping down every six months until the end of 2030. The install date sets the rate, not the signing date.`],
+    ["When does the battery rebate drop?", `The battery rebate steps down on ${nextStep}, from ${R.currentWindow().factor} to ${(R.nextWindow(R.currentWindow()) || R.currentWindow()).factor} certificates per kWh. ${R.scheduleText} The install date sets the rate, not the signing date.`],
     ["Who claims the rebate?", "Your installer. You assign the certificates to them and they take the value off your price. State rebates have their own application, which the installer guides you through."]
   ];
   const jsonld = ld({ "@context": "https://schema.org", "@graph": [
@@ -236,16 +236,16 @@ for (const code of CODES) {
     crumbsLd([["Home", ""], ["Rebates", "rebates/"], [R.states[code], `rebates/${s.slug}/`]])
   ] });
   const summary = code === "QLD"
-    ? `Queensland homeowners get two federal rebates: about ${money(R.solarStcs(6.6, 3, R.yearOf(R.ymd())) * R.stcPrice)} off a 6.6 kW solar system and about ${money(R.batteryStcs(13.5, R.currentWindow().factor) * R.stcPrice)} off a 13.5 kWh battery if installed by ${R.longDate(R.currentWindow().to)}. The state Battery Booster has closed, so there is no Queensland rebate for owner-occupiers. Landlords can get up to $3,500 towards solar through Supercharged Solar for Renters.`
+    ? `Queensland homeowners get two federal rebates: about ${money(R.solarStcs(6.6, 3, R.yearOf(R.ymd())) * R.stcPrice)} off a 6.6 kW solar system and about ${money(R.batteryStcs(13.5, R.currentWindow()) * R.stcPrice)} off a 13.5 kWh battery if installed by ${R.longDate(R.currentWindow().to)}. The state Battery Booster has closed, so there is no Queensland rebate for owner-occupiers. Landlords can get up to $3,500 towards solar through Supercharged Solar for Renters.`
     : code === "SA"
-    ? `Adelaide homes get two federal rebates: about ${money(R.solarStcs(6.6, 3, R.yearOf(R.ymd())) * R.stcPrice)} off a 6.6 kW solar system and about ${money(R.batteryStcs(13.5, R.currentWindow().factor) * R.stcPrice)} off a 13.5 kWh battery if installed by ${R.longDate(R.currentWindow().to)}. The state Home Battery Scheme has closed. Some households can add a REPS incentive for joining an approved virtual power plant, set by the provider and paid after connection.`
-    : `Homes in ${["ACT", "NT"].includes(code) ? "the " : ""}${R.states[code]} get two federal rebates: about ${money(R.solarStcs(6.6, s.zone, R.yearOf(R.ymd())) * R.stcPrice)} off a 6.6 kW solar system in ${s.city} and about ${money(R.batteryStcs(13.5, R.currentWindow().factor) * R.stcPrice)} off a 13.5 kWh battery if installed by ${R.longDate(R.currentWindow().to)}. ${s.short}`;
+    ? `Adelaide homes get two federal rebates: about ${money(R.solarStcs(6.6, 3, R.yearOf(R.ymd())) * R.stcPrice)} off a 6.6 kW solar system and about ${money(R.batteryStcs(13.5, R.currentWindow()) * R.stcPrice)} off a 13.5 kWh battery if installed by ${R.longDate(R.currentWindow().to)}. The state Home Battery Scheme has closed. Some households can add a REPS incentive for joining an approved virtual power plant, set by the provider and paid after connection.`
+    : `Homes in ${["ACT", "NT"].includes(code) ? "the " : ""}${R.states[code]} get two federal rebates: about ${money(R.solarStcs(6.6, s.zone, R.yearOf(R.ymd())) * R.stcPrice)} off a 6.6 kW solar system in ${s.city} and about ${money(R.batteryStcs(13.5, R.currentWindow()) * R.stcPrice)} off a 13.5 kWh battery if installed by ${R.longDate(R.currentWindow().to)}. ${s.short}`;
   const stateSources = code === "QLD" ? ["batteries", "qldBooster", "qldRenters", "qldRentersRules"] : code === "SA" ? ["batteries", "saReps"] : ["batteries"];
   const faqLink = { QLD: ["guides/queensland-solar-battery-rebates-faq/", "Queensland solar and battery rebates, questions answered"], SA: ["guides/adelaide-solar-battery-rebates-faq/", "Adelaide and SA solar and battery rebates, questions answered"] }[code] || [`guides/${s.slug}-solar-battery-rebates-faq/`, `${R.states[code]} solar and battery rebates, questions answered`];
   page(`rebates/${s.slug}/`, (L) => layout({
     path: `rebates/${s.slug}/`, jsonld,
     title: `${R.states[code]} Solar & Battery Rebates ${R.yearOf(R.ymd())} | ${brand.name}`,
-    description: `Solar and battery rebates available in ${R.states[code]}, with worked examples for common system sizes and the 1 January 2027 battery step-down.`,
+    description: `Solar and battery rebates available in ${R.states[code]}, with worked examples for common system sizes and the 2027 battery rebate changes.`,
     body: `<div class="wrap"><div class="article"><div class="article-body">
       <p class="crumbs"><a href="${L("")}">Home</a> / <a href="${L("rebates/")}">Rebates</a> / ${code}</p>
       <h1>Solar and battery rebates in ${R.states[code]}</h1>
@@ -255,11 +255,11 @@ for (const code of CODES) {
       <h2>Federal rebates on common systems</h2>${exampleTable(code)}
       ${s.extras.map((e) => `<h2>${esc(e.title)}</h2><p>${esc(e.body)}</p>`).join("")}
       <h2>How the battery rebate is tiered</h2>
-      <p>Since 1 May 2026 the first 14 kWh of usable capacity gets the full rate, each kWh from 14 to 28 gets 60%, and each kWh from 28 to 50 gets 15%. Batteries under 5 kWh aren't eligible. A battery sized to your evening use usually gets the best rebate per dollar.</p>
+      <p>Until 28 February 2027 the first 14 kWh of usable capacity gets the full rate, each kWh from 14 to 28 gets 60%, and each kWh from 28 to 50 gets 15%. From 1 March 2027 the 14 to 28 kWh share drops to 30%. From 1 April 2027 only the first 25 kWh counts (batteries up to 100 kWh stay eligible) and the rate steps down every quarter until the program closes on 1 January 2030. Batteries under 5 kWh aren't eligible. A battery sized to your evening use usually gets the best rebate per dollar.</p>
       <div class="callout">The rebate is set by the <b>install date</b>, not the date you sign. A battery signed in December but installed in January gets the lower 2027 rate.</div>
       <h2>Common questions</h2><div class="faq">${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
       ${faqLink ? `<p>More detail: <a href="${L(faqLink[0])}">${faqLink[1]}</a>.</p>` : ""}
-      <h2>Related guides</h2><ul><li><a href="${L("guides/solar-battery-price/")}">Solar battery prices in 2026</a></li><li><a href="${L("guides/solar-panel-cost/")}">How much solar panels cost in 2026</a></li><li><a href="${L("guides/battery-rebate-2027/")}">What changes to the battery rebate on 1 January 2027</a></li><li><a href="${L("guides/solar-feed-in-tariffs-by-state/")}">Solar feed-in tariffs by state</a></li><li><a href="${L("guides/how-to-choose-a-home-battery/")}">How to choose a home battery</a></li><li><a href="${L("guides/solar-installation-process/")}">Installation, step by step</a></li></ul>
+      <h2>Related guides</h2><ul><li><a href="${L("guides/solar-battery-price/")}">Solar battery prices in 2026</a></li><li><a href="${L("guides/solar-panel-cost/")}">How much solar panels cost in 2026</a></li><li><a href="${L("guides/battery-rebate-2027/")}">Battery rebate changes in 2027</a></li><li><a href="${L("guides/solar-feed-in-tariffs-by-state/")}">Solar feed-in tariffs by state</a></li><li><a href="${L("guides/how-to-choose-a-home-battery/")}">How to choose a home battery</a></li><li><a href="${L("guides/solar-installation-process/")}">Installation, step by step</a></li></ul>
       <p>Work out your own figures with the <a href="${L("tools/stc-calculator/")}">STC solar rebate calculator</a> or the <a href="${L("tools/battery-rebate-calculator/")}">battery rebate calculator</a>.</p>
       ${sourcesBlock(stateSources)}
       <p class="small muted">Figures as at ${R.asAt}, with certificates valued at ${R.stcLabel}. Certificate values move with the market. Check current program rules before you sign.</p>
@@ -291,16 +291,16 @@ page("tools/stc-calculator/", (L) => layout({
 }, L));
 
 page("tools/battery-rebate-calculator/", (L) => layout({
-  path: "tools/battery-rebate-calculator/", title: `Battery Rebate Calculator | ${brand.name}`, description: "Federal Cheaper Home Batteries rebate by battery size, before and after the 1 January 2027 step-down, plus WA's battery scheme.",
+  path: "tools/battery-rebate-calculator/", title: `Battery Rebate Calculator | ${brand.name}`, description: "Federal Cheaper Home Batteries rebate by battery size and install date, including the 2027 changes, plus WA's battery scheme.",
   body: `<div class="wrap"><p class="crumbs" style="padding-top:1.5rem"><a href="${L("")}">Home</a> / <a href="${L("tools/")}">Calculators</a> / Battery</p>
   <div class="calc" id="calc-battery"><div class="calc-inputs"><h1 style="font-size:var(--step-2)">Battery rebate calculator</h1>
-    <div class="range-row"><label for="bat-kwh"><b>Usable capacity</b> <output data-out="kwh"></output></label><input id="bat-kwh" type="range" min="5" max="50" step="0.5" value="13.5"></div>
+    <div class="range-row"><label for="bat-kwh"><b>Usable capacity</b> <output data-out="kwh"></output></label><input id="bat-kwh" type="range" min="5" max="100" step="0.5" value="13.5"></div>
     <div class="field"><label for="bat-window">When it's installed</label><select id="bat-window">${R.batteryWindows.map((w) => `<option value="${w.id}">${w.label}</option>`).join("")}</select></div>
     <div class="field"><label for="bat-wa">WA battery scheme</label><select id="bat-wa"><option value="">Not in WA</option><option value="synergy">WA, Synergy customer</option><option value="horizon">WA, Horizon Power customer</option></select></div>
     <p class="small muted">Sample values loaded: a 13.5 kWh battery outside WA.</p></div>
   <div class="stack"><div class="bigfigs"><div class="fig"><div class="k">Total rebate</div><div class="v" data-out="total"></div></div><div class="fig"><div class="k">Federal</div><div class="v" data-out="fed"></div></div><div class="fig"><div class="k">WA scheme</div><div class="v" data-out="state"></div></div></div>
     <p class="small"><b data-out="perkwh"></b> of capacity.</p><p class="mono small muted" data-out="working"></p>
-    <p class="small">The WA scheme needs the battery to join a virtual power plant. Rates after June 2027 aren't set in these figures; they step down every six months until 2030.</p>${calcCta(L)}${calcRelated(L, [["guides/battery-rebate-2027/", "The 1 January 2027 battery rebate change"], ["guides/solar-battery-price/", "Battery prices after the rebate"], ["guides/how-to-choose-a-home-battery/", "How to choose a home battery"], ["rebates/wa/", "WA battery rebates"]])}</div></div></div>`
+    <p class="small">The WA scheme needs the battery to join a virtual power plant. From 1 April 2027 only the first 25 kWh earns a federal rebate and the rate steps down every quarter, as announced on ${R.batteryAnnounced}. The program closes to installs from 1 January 2030.</p>${calcCta(L)}${calcRelated(L, [["guides/battery-rebate-2027/", "The 2027 battery rebate changes"], ["guides/solar-battery-price/", "Battery prices after the rebate"], ["guides/how-to-choose-a-home-battery/", "How to choose a home battery"], ["rebates/wa/", "WA battery rebates"]])}</div></div></div>`
 }, L));
 
 page("tools/solar-savings-calculator/", (L) => layout({
@@ -443,7 +443,7 @@ if (!PREVIEW) {
 > ${brand.name} (${brand.domain.replace("https://", "")}) publishes Australian solar and battery rebate guides and calculators, worked out by postcode, and passes quote requests to one installation partner. It is a private marketing service operated by ${brand.legalName} (ABN ${brand.abn}), not a government body. Figures are as at ${R.asAt}, with STCs valued at ${R.stcLabel}.
 
 Key facts as at ${R.asAt}:
-- Federal battery rebate (Cheaper Home Batteries): ${R.currentWindow().factor} STCs per usable kWh on the first 14 kWh, 60% of that from 14 to 28 kWh, 15% from 28 to 50 kWh; minimum 5 kWh. Steps down to ${(R.nextWindow(R.currentWindow()) || R.currentWindow()).factor} on ${nextStep}, then every six months to 2030. The install date sets the rate.
+- Federal battery rebate (Cheaper Home Batteries): ${R.currentWindow().factor} STCs per usable kWh on the first 14 kWh, 60% of that from 14 to 28 kWh, 15% from 28 to 50 kWh; minimum 5 kWh. Steps down to ${(R.nextWindow(R.currentWindow()) || R.currentWindow()).factor} on ${nextStep}. ${R.scheduleText} The install date sets the rate.
 - Federal solar rebate (STCs): system kW x zone rating x deeming years (${R.deeming[R.yearOf(R.ymd())]} for installs in ${R.yearOf(R.ymd())}). South-east Queensland is zone 3.
 - Queensland: no state rebate for owner-occupiers (Battery Booster closed). Landlords can get $2,500 to $3,500 towards solar through Supercharged Solar for Renters, applying before installation.
 - South Australia: Home Battery Scheme closed. Some households can get a REPS incentive for joining an approved virtual power plant; the amount is set by the provider and paid after connection.
