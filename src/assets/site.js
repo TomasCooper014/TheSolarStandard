@@ -90,7 +90,15 @@
     this.i = 0;
     if (preset) { this.data.product = preset; this.i = 1; }
     this.render();
+    if (pcState) this.showOnArrival();
   }
+  // Coming from the home page or a calculator on a phone, the first question sits below the fold. Bring it up.
+  Quiz.prototype.showOnArrival = function () {
+    if (window.pageYOffset > 0 || location.hash) return; // a reload or Back keeps the visitor's own place
+    var top = this.root.getBoundingClientRect().top, header = $("header");
+    if (top < window.innerHeight * 0.5) return;
+    window.scrollTo(0, top - (header ? header.offsetHeight : 0) - 16);
+  };
   Quiz.prototype.visible = function () { var d = this.data; return STEPS.filter(function (s) { return !(s.skip && s.skip(d)); }); };
   Quiz.prototype.go = function (n) { this.history.push(this.i); this.i = n; this.render(true); };
   Quiz.prototype.next = function () {
@@ -108,6 +116,10 @@
       '<div class="quiz-steplabel"><span>Step ' + pos + ' of ' + total + '</span><span>About 60 seconds</span></div></div>';
     if (step.id === "result") { this.root.innerHTML = html; return this.renderResult(focus); }
     html += '<h2 tabindex="-1">' + step.q + '</h2>' + (step.hint ? '<p class="hint">' + step.hint + '</p>' : "");
+    // The postcode step is skipped when it came with the visitor, so show what we have and let them fix a typo
+    if (step.id === "product" && this.data.postcodeFromHome) {
+      html += '<p><span class="zonechip">' + R.states[this.data.state] + " <b>" + this.data.postcode + '</b></span> <button type="button" class="linkish" data-change-pc aria-label="Change postcode">Change</button></p>';
+    }
     if (step.input) {
       html += '<form class="stack" novalidate><div class="field"><label for="q-postcode">Postcode</label>' +
         '<input id="q-postcode" name="postcode" inputmode="numeric" autocomplete="postal-code" maxlength="4" pattern="\\d{4}" value="' + (this.data.postcode || "") + '" placeholder="e.g. 4152">' +
@@ -130,6 +142,12 @@
       });
     });
     var back = $("[data-back]", this.root); back && back.addEventListener("click", function () { self.back(); });
+    var change = $("[data-change-pc]", this.root);
+    change && change.addEventListener("click", function () {
+      self.data.postcodeFromHome = false; self.changingPostcode = true;
+      self.i = STEPS.map(function (s) { return s.id; }).indexOf("postcode");
+      self.render(true);
+    });
     if (step.input) {
       var inp = $("#q-postcode", this.root), zone = $("#q-zone", this.root), err = $("#q-postcode-err", this.root);
       var show = function () {
@@ -143,6 +161,11 @@
         var st = R.stateFromPostcode(inp.value);
         if (!st) { err.textContent = "Enter a 4-digit Australian postcode."; inp.closest(".field").classList.add("bad"); inp.focus(); return; }
         self.data.postcode = inp.value; self.data.state = st;
+        if (st !== "WA") delete self.data.waRetailer; // only asked in WA
+        if (self.changingPostcode) { // back to the first question with the new postcode
+          self.changingPostcode = false; self.data.postcodeFromHome = true; self.i = 0;
+          return self.render(true);
+        }
         self.next();
       });
       if (!focus) {} else inp.focus({ preventScroll: true });
