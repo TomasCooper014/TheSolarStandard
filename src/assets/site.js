@@ -198,7 +198,12 @@
       '<div class="receipt" aria-label="Rebate estimate"><div class="receipt-head"><span>' + d.postcode + " · " + R.states[est.state] + '</span><span>As at ' + R.asAt + "</span></div>" + rows +
       '<div class="receipt-total"><span><b>Estimated total</b></span><span class="amt">' + R.money(est.total) + "</span></div>" +
       '<p class="receipt-foot">Based on a typical ' + (d.product === "battery" ? est.size.kwh + " kWh battery" : d.product === "solar" ? est.size.kw + " kW system" : est.size.kw + " kW system and " + est.size.kwh + " kWh battery") + ' for your bill, ' + when + '.' + earlierNote + ' Certificates are valued at an assumed ' + R.stcLabel + ' each. The rate is set by the install date, not the signing date, and your installer confirms the exact figure.</p></div>' +
-      '<p><b>Where should we send it?</b> We\'ll pass your details to our installation partner for a free written quote. You\'ll see who they are as soon as you submit.</p>' +
+      // Say what happens next before asking for details: the same steps as the state pages, thank-you page and email
+      '<div class="quiz-next"><p><b>Turn this estimate into a free written quote</b></p>' +
+      '<ol class="small"><li>We email you a copy of this estimate.</li>' +
+      '<li>Our installation partner calls, usually within one business day, to confirm a few details about your roof and switchboard.</li>' +
+      '<li>You get an itemised written quote with every rebate on its own line. No obligation.</li></ol>' +
+      '<p class="small muted">You\'ll see who our installation partner is as soon as you submit.</p></div>' +
       '<form class="stack" id="lead-form" novalidate>' +
       '<div class="grid-2">' + field("firstName", "First name", "given-name") + field("lastName", "Last name", "family-name") + "</div>" +
       '<div class="grid-2">' + field("mobile", "Mobile", "tel", "tel", "04") + field("email", "Email", "email", "email") + "</div>" +
