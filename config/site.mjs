@@ -82,6 +82,10 @@ export const officialSources = {
   // Switchboard sources (checked 21 November 2026)
   switchNsw: { title: "NSW Climate and Energy Action: Switchboard upgrades", url: "https://energy.nsw.gov.au/households/upgrades/switchboard" },
   switchQld: { title: "Queensland Electrical Safety Office: Frequently asked questions", url: "https://electricalsafety.qld.gov.au/frequently-asked-questions" },
+  // ACT and NT programs (checked 29 December 2026)
+  actHesp: { title: "ACT Government: Home Energy Support rebates for homeowners", url: "https://www.climatechoices.act.gov.au/policy-programs/home-energy-support-rebates-for-homeowners" },
+  actShs: { title: "ACT Government: Sustainable Household Scheme", url: "https://www.climatechoices.act.gov.au/policy-programs/sustainable-household-scheme" },
+  ntBatteryClosed: { title: "NT Government: Home and Business Battery Scheme (funding cap reached)", url: "https://nt.gov.au/industry/business-grants-funding/home-and-business-battery-scheme" },
   // WA Residential Battery Scheme (checked 3 December 2026)
   waBattery: { title: "Energy Policy WA: WA Residential Battery Scheme", url: "https://www.wa.gov.au/organisation/energy-policy-wa/wa-residential-battery-scheme" },
   waBatteryRules: { title: "Energy Policy WA: WA Residential Battery Scheme eligibility requirements", url: "https://www.wa.gov.au/organisation/energy-policy-wa/wa-residential-battery-scheme-eligibility-requirements" },
@@ -150,15 +154,16 @@ export const stateInfo = {
     ]
   },
   ACT: {
-    slug: "act", zone: 3, short: "The ACT also runs energy support programs for eligible concession holders.", city: "Canberra", note: "Canberra is STC zone 3.",
+    slug: "act", zone: 3, short: "Canberra homeowners with a Pensioner Concession Card, DVA Gold Card or Health Care Card can get half the cost of rooftop solar back, up to $2,500, through the ACT Home Energy Support Program. There is no ACT battery rebate, but the Sustainable Household Scheme offers loans towards one.", city: "Canberra", note: "Canberra is STC zone 3.",
     extras: [
-      { title: "ACT support programs", body: "The ACT runs energy support programs for eligible concession holders. Eligibility and amounts change, so your installer checks what applies before quoting." }
+      { title: "Home Energy Support rebate: up to $2,500 on solar", body: "The ACT Government pays half the supply and installation cost of rooftop solar, up to $2,500, to homeowners who hold a Pensioner Concession Card, DVA Gold Card or Health Care Card and live in the home. The property's unimproved value must be $750,000 or less for houses, units and dual occupancies, or $300,000 or less for unit-titled apartments in multi-storey buildings, and you attend a free online workshop first. You apply and get pre-approval before the install, pay the installer in full, then claim the rebate, which is paid to you rather than taken off the quote. A further rebate of up to $2,500 covers items such as a heat pump hot water system or ceiling insulation, and eligible households can add a zero-interest loan of up to $10,000. Check the current rules at climatechoices.act.gov.au." },
+      { title: "Is there an ACT battery rebate?", body: "No. The ACT has no state battery rebate, so a battery gets the federal Cheaper Home Batteries rebate, taken off the installer's price as in every other state. ACT homeowners can also borrow $2,000 to $20,000 towards a battery and other electric upgrades through the Sustainable Household Scheme, at 3% interest over up to 10 years, with no establishment fees. Loans are arranged through Brighte, subject to its lending checks, and households that joined the scheme or applied before 1 July 2026 are capped at $15,000 in total." }
     ]
   },
   NT: {
     slug: "nt", zone: 2, short: "The Northern Territory has no state solar or battery rebate at present.", city: "Darwin", note: "Darwin is STC zone 2. Alice Springs is zone 1, which earns the most certificates per kW in Australia.",
     extras: [
-      { title: "Federal rebates apply", body: "The federal STC and battery rebates apply across the Territory." }
+      { title: "Federal rebates apply", body: "The federal STC and battery rebates apply across the Territory, both taken off the installer's price. The NT Government's Home and Business Battery Scheme reached its $6 million funding allocation in June 2025 and is closed to new grants, so the grant amounts still quoted on some sites no longer apply." }
     ]
   }
 };
