@@ -9,8 +9,25 @@ const base = { postcode: "4152", product: "both", bill: "300-500", ownership: "o
 test("battery window follows the install date", () => {
   assert.equal(R.windowFor("2026-12-31").factor, 6.8);
   assert.equal(R.windowFor("2027-01-01").factor, 5.7);
-  assert.equal(R.windowFor("2027-07-01").factor, 5.2);
-  assert.equal(R.windowFor("2030-12-31").factor, 2.1);
+  assert.equal(R.windowFor("2027-03-31").factor, 5.7);
+  assert.equal(R.windowFor("2027-04-01").factor, 5.0);
+  assert.equal(R.windowFor("2027-07-01").factor, 4.4);
+  assert.equal(R.windowFor("2029-12-31").factor, 1.0);
+  assert.equal(R.windowFor("2030-01-01"), null);
+});
+
+test("battery size tiers follow the December 2026 announcement", () => {
+  const [w26, jf, mar, apr] = R.batteryWindows;
+  assert.equal(R.batteryStcs(20, w26), Math.floor((14 + 0.6 * 6) * 6.8));
+  assert.equal(R.batteryStcs(20, jf), Math.floor((14 + 0.6 * 6) * 5.7));
+  assert.equal(R.batteryStcs(20, mar), Math.floor((14 + 0.3 * 6) * 5.7));
+  assert.equal(R.batteryStcs(40, mar), Math.floor((14 + 0.3 * 14 + 0.15 * 12) * 5.7));
+  // From 1 April 2027 only the first 25 kWh counts; matches the minister's ~$2,660 / $3,000 / $3,270 examples
+  assert.equal(R.batteryStcs(14, apr), 70);
+  assert.equal(R.batteryStcs(20, apr), Math.floor((14 + 0.3 * 6) * 5));
+  assert.equal(R.batteryStcs(25, apr), R.batteryStcs(100, apr));
+  assert.equal(R.batteryStcs(101, apr), 0);
+  assert.equal(R.batteryStcs(4, apr), 0);
 });
 
 test("an install this year uses 2026 rates", () => {

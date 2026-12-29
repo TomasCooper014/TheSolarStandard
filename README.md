@@ -72,12 +72,14 @@ Instant Forms. Put the pixel ID in `config/site.mjs` (browser) and `META_PIXEL_I
 
 ## Keeping figures current
 
-All rebate numbers live in `src/assets/rebates.js` and `config/site.mjs`, checked 12 November 2026 (`asAt` and `asAtYmd`).
+All rebate numbers live in `src/assets/rebates.js` and `config/site.mjs`, checked 11 December 2026 (`asAt` and `asAtYmd`).
 
-- **Battery rate**: the full legislated schedule to 2030 is in `batteryWindows`. The quiz turns the homeowner's
+- **Battery rate**: the full schedule is in `batteryWindows`, including the changes announced on 11 December 2026
+  (14 to 28 kWh share to 30% from 1 March 2027; 25 kWh cap and quarterly step-downs from 1 April 2027;
+  program closes from 1 January 2030). Each window carries its own size tiers (`mid`, `midTo`, `top`, `cap`). The quiz turns the homeowner's
   timeframe into a likely install date (`timeframeDays`) and uses the rate and solar deeming year for that date.
   If the install falls after a step-down, the estimate says what installing earlier would add. The countdown,
-  landing-page headline and FAQ pick the next step-down from the build date, so rebuild after each 1 January and 1 July.
+  landing-page headline and FAQ pick the next step-down from the build date, so rebuild at the start of every quarter (and on 1 March 2027).
 - **STC price** (`stcPrice`, currently $38.20) moves with the market. Every estimate labels it as assumed.
 - **STC zones** are estimated from the postcode by state. The installer's quote is the final word.
 - **State programs**: VIC (Solar Homes $1,400, $150k income cap), WA (Synergy $1,300, Horizon $3,800) and

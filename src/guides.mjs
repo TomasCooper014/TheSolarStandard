@@ -28,7 +28,7 @@ const qldFaq = ({ R, money }) => {
   const year = Math.min(Math.max(R.yearOf(R.ymd()), 2026), 2030);
   const until = R.longDate(now.to), step = R.longDate(R.addDays(now.to, 1));
   const solar66 = R.solarStcs(6.6, 3, year), solar10 = R.solarStcs(10, 3, year);
-  const b10 = R.batteryStcs(10, now.factor), b135 = R.batteryStcs(13.5, now.factor), b135n = R.batteryStcs(13.5, next.factor);
+  const b10 = R.batteryStcs(10, now), b135 = R.batteryStcs(13.5, now), b135n = R.batteryStcs(13.5, next);
   const p = R.stcLabel;
   return [
     ["What solar and battery rebates can I get in Queensland?",
@@ -38,7 +38,7 @@ const qldFaq = ({ R, money }) => {
     ["How much is the battery rebate in Queensland?",
      `A 10 kWh battery installed by ${until} earns ${b10} STCs, about ${money(b10 * R.stcPrice)}, and a 13.5 kWh battery earns ${b135} STCs, about ${money(b135 * R.stcPrice)}, at ${p} per certificate. The battery rebate is the same in every state.`],
     ["When does the battery rebate drop?",
-     `The battery rebate steps down on ${step}, from ${now.factor} to ${next.factor} STCs per kWh. On a 13.5 kWh battery that is about ${money((b135 - b135n) * R.stcPrice)} less. It keeps stepping down every 1 January and 1 July until it ends in 2030.`],
+     `The battery rebate steps down on ${step}, from ${now.factor} to ${next.factor} STCs per kWh. On a 13.5 kWh battery that is about ${money((b135 - b135n) * R.stcPrice)} less. Under changes announced on ${R.batteryAnnounced}, it drops again for bigger batteries on 1 March 2027, then steps down every quarter from 1 April 2027, and closes to installs from 1 January 2030.`],
     ["Does the signing date or the install date set the rebate?",
      `The install date sets the rebate, not the date you sign. A battery signed in December but installed in January gets the lower January rate, so ask the installer for an install date in writing.`],
     ["Is the Queensland Battery Booster rebate still available?",
@@ -48,7 +48,7 @@ const qldFaq = ({ R, money }) => {
     ["Do I have to apply for the federal rebates?",
      `No. You assign the certificates to your installer and they take the value off your price as a point-of-sale discount. The quote should show the STC discount as its own line.`],
     ["How big a battery gets the full rebate?",
-     `The first 14 kWh of usable capacity gets the full rate. Each kWh from 14 to 28 gets 60% and each kWh from 28 to 50 gets 15%. Batteries under 5 kWh aren't eligible.`],
+     `For batteries installed by 28 February 2027, ${R.tierText(R.batteryWindows[0])}. From 1 March 2027 the 14 to 28 kWh share drops to 30%, and from 1 April 2027 only the first 25 kWh earns a rebate. Batteries under 5 kWh aren't eligible.`],
     ["Is The Solar Standard a government website?",
      `No. The Solar Standard is a private marketing service operated by TMC Innovations Pty Ltd. It publishes rebate guides and calculators and passes quote requests to one installation partner.`]
   ];
@@ -60,7 +60,7 @@ const saFaq = ({ R, money }) => {
   const year = Math.min(Math.max(R.yearOf(R.ymd()), 2026), 2030);
   const until = R.longDate(now.to), step = R.longDate(R.addDays(now.to, 1));
   const solar66 = R.solarStcs(6.6, 3, year), solar10 = R.solarStcs(10, 3, year);
-  const b10 = R.batteryStcs(10, now.factor), b135 = R.batteryStcs(13.5, now.factor), b135n = R.batteryStcs(13.5, next.factor);
+  const b10 = R.batteryStcs(10, now), b135 = R.batteryStcs(13.5, now), b135n = R.batteryStcs(13.5, next);
   const p = R.stcLabel;
   return [
     ["What solar and battery rebates can I get in Adelaide?",
@@ -70,7 +70,7 @@ const saFaq = ({ R, money }) => {
     ["How much is the battery rebate in South Australia?",
      `A 10 kWh battery installed by ${until} earns ${b10} STCs, about ${money(b10 * R.stcPrice)}, and a 13.5 kWh battery earns ${b135} STCs, about ${money(b135 * R.stcPrice)}, at ${p} per certificate. The federal battery rebate is the same in every state.`],
     ["When does the battery rebate drop?",
-     `The battery rebate steps down on ${step}, from ${now.factor} to ${next.factor} STCs per kWh. On a 13.5 kWh battery that is about ${money((b135 - b135n) * R.stcPrice)} less. It keeps stepping down every 1 January and 1 July until it ends in 2030.`],
+     `The battery rebate steps down on ${step}, from ${now.factor} to ${next.factor} STCs per kWh. On a 13.5 kWh battery that is about ${money((b135 - b135n) * R.stcPrice)} less. Under changes announced on ${R.batteryAnnounced}, it drops again for bigger batteries on 1 March 2027, then steps down every quarter from 1 April 2027, and closes to installs from 1 January 2030.`],
     ["What is the REPS VPP incentive?",
      `The Retailer Energy Productivity Scheme (REPS) lets energy retailers and VPP operators offer an incentive for connecting a battery to an approved virtual power plant. The amount depends on the provider and the battery, eligibility rules apply, and it is paid after the VPP connection is approved, not taken off the quote.`],
     ["Is the SA Home Battery Scheme still open?",
@@ -92,7 +92,7 @@ const stateFaq = (code) => ({ R, money }) => {
   const year = Math.min(Math.max(R.yearOf(R.ymd()), 2026), 2030);
   const until = R.longDate(now.to), step = R.longDate(R.addDays(now.to, 1));
   const solar66 = R.solarStcs(6.6, z, year), solar10 = R.solarStcs(10, z, year);
-  const b10 = R.batteryStcs(10, now.factor), b135 = R.batteryStcs(13.5, now.factor), b135n = R.batteryStcs(13.5, next.factor);
+  const b10 = R.batteryStcs(10, now), b135 = R.batteryStcs(13.5, now), b135n = R.batteryStcs(13.5, next);
   const p = R.stcLabel;
   const extra = si.extras[0];
   const stateQ = /no state-wide|Federal rebates apply/.test(extra.title + extra.body) ? null : [`${extra.title.replace(/:.*$/, "")}: what you need to know`, extra.body];
@@ -104,7 +104,7 @@ const stateFaq = (code) => ({ R, money }) => {
     [`How much is the battery rebate in ${name}?`,
      `A 10 kWh battery installed by ${until} earns ${b10} STCs, about ${money(b10 * R.stcPrice)}, and a 13.5 kWh battery earns ${b135} STCs, about ${money(b135 * R.stcPrice)}, at ${p} per certificate. The federal battery rebate is the same in every state.`],
     ["When does the battery rebate drop?",
-     `The battery rebate steps down on ${step}, from ${now.factor} to ${next.factor} STCs per kWh. On a 13.5 kWh battery that is about ${money((b135 - b135n) * R.stcPrice)} less. It keeps stepping down every 1 January and 1 July until it ends in 2030.`],
+     `The battery rebate steps down on ${step}, from ${now.factor} to ${next.factor} STCs per kWh. On a 13.5 kWh battery that is about ${money((b135 - b135n) * R.stcPrice)} less. Under changes announced on ${R.batteryAnnounced}, it drops again for bigger batteries on 1 March 2027, then steps down every quarter from 1 April 2027, and closes to installs from 1 January 2030.`],
     ...(stateQ ? [stateQ] : []),
     ["Does the signing date or the install date set the rebate?",
      `The install date sets the rebate, not the date you sign. A battery signed in December but installed in January gets the lower January rate, so ask the installer for an install date in writing.`],
@@ -136,12 +136,12 @@ ${faq({ R, money }).map(([q, a]) => `<h2>${q}</h2><p>${a}</p>`).join("\n")}
 // Clean Energy Regulator's solar batteries page (updated 29 October 2026) on 2 December 2026.
 const batteryRebateFaq = ({ R, money }) => {
   const now = R.currentWindow(), until = R.longDate(now.to), p = R.stcLabel;
-  const b10 = R.batteryStcs(10, now.factor), b135 = R.batteryStcs(13.5, now.factor);
+  const b10 = R.batteryStcs(10, now), b135 = R.batteryStcs(13.5, now);
   return [
     ["How much is the solar battery rebate?",
      `The federal Cheaper Home Batteries rebate is worth about ${money(b10 * R.stcPrice)} on a 10 kWh battery (${b10} STCs) and about ${money(b135 * R.stcPrice)} on a 13.5 kWh battery (${b135} STCs) installed by ${until}, with certificates at ${p}. The installer usually takes it off the price, and it is the same in every state.`],
     ["How much is the battery rebate per kWh?",
-     `For batteries installed by ${until} it is ${now.factor} STCs per kWh of usable capacity, about ${money(now.factor * R.stcPrice)} per kWh at ${p}. That full rate applies to the first 14 kWh. Each kWh from 14 to 28 earns 60% of it, each kWh from 28 to 50 earns 15%, and nothing above 50 kWh earns certificates.`],
+     `For batteries installed by ${until} it is ${now.factor} STCs per kWh of usable capacity, about ${money(now.factor * R.stcPrice)} per kWh at ${p}. That full rate applies to the first 14 kWh. Each kWh from 14 to 28 earns 60% of it, each kWh from 28 to 50 earns 15%, and nothing above 50 kWh earns certificates. ${R.scheduleText}`],
     ["Is the battery rebate the same in every state?",
      `Yes. The Cheaper Home Batteries rebate is a federal program, so a battery earns the same number of certificates anywhere in Australia. Some states add their own incentives on top, such as payments for joining a virtual power plant.`],
     ["Can I get the rebate for a battery I've already installed?",
@@ -163,7 +163,7 @@ export const guides = [
     html: ({ R, money, L }) => {
       const now = R.currentWindow(), next = R.nextWindow(now) || now, step = R.longDate(R.addDays(now.to, 1));
       const bp = marketPrices.batteryPerKwh, rp = marketPrices.batteryRetrofitPerKwh;
-      const rows = marketPrices.battery.map((b) => `<tr><td>${b.kwh} kWh</td><td>${money(R.batteryStcs(b.kwh, now.factor) * R.stcPrice)}</td><td>${money(b.low)} to ${money(b.high)}</td><td>${money((R.batteryStcs(b.kwh, now.factor) - R.batteryStcs(b.kwh, next.factor)) * R.stcPrice)}</td></tr>`).join("");
+      const rows = marketPrices.battery.map((b) => `<tr><td>${b.kwh} kWh</td><td>${money(R.batteryStcs(b.kwh, now) * R.stcPrice)}</td><td>${money(b.low)} to ${money(b.high)}</td><td>${money((R.batteryStcs(b.kwh, now) - R.batteryStcs(b.kwh, next)) * R.stcPrice)}</td></tr>`).join("");
       return `
 <p class="lead-sm"><b>Short answer:</b> most Australian homes pay about ${money(bp.low)} to ${money(bp.high)} per usable kWh for a battery installed with solar, after the federal rebate. A 10 kWh battery usually lands around ${money(marketPrices.battery[1].low)} to ${money(marketPrices.battery[1].high)}. Adding a battery to an existing solar system tends to cost more per kWh, about ${money(rp.low)} to ${money(rp.high)}.</p>
 <h2>How much is the solar battery rebate?</h2>
@@ -177,7 +177,7 @@ ${batteryRebateFaq({ R, money }).map(([q, a], i) => i === 0 ? `<p>${a}</p>` : `<
 <h2>What moves the price</h2>
 <ul>
 <li><b>With solar or added later.</b> Installing the battery with new panels shares one inverter and one install day. Adding it to existing solar often needs a second inverter or a hybrid swap.</li>
-<li><b>Size.</b> The cost per kWh falls as batteries get bigger, but the rebate is tiered: the first 14 kWh gets the full rate, 14 to 28 kWh gets 60% and 28 to 50 kWh gets 15%.</li>
+<li><b>Size.</b> The cost per kWh falls as batteries get bigger, but the rebate is tiered: the first 14 kWh gets the full rate, 14 to 28 kWh gets 60% and 28 to 50 kWh gets 15%. From 1 April 2027 the 14 kWh-plus share is 30% and nothing above 25 kWh earns a rebate, so big batteries lose the most.</li>
 <li><b>Backup.</b> Whole-home or essential-circuit backup during a blackout adds hardware and wiring. Not every battery offers it.</li>
 <li><b>Switchboard and site.</b> An old switchboard, a long cable run or a battery that has to go inside can add hundreds to thousands of dollars.</li>
 <li><b>Brand and warranty.</b> Compare warranty years and the guaranteed energy throughput, not just the badge.</li>
@@ -252,7 +252,7 @@ ${batteryRebateFaq({ R, money }).map(([q, a], i) => i === 0 ? `<p>${a}</p>` : `<
     html: ({ R, money, L }) => `
 <p class="lead-sm"><b>Short answer:</b> size the battery to the power you use after dark, not to the biggest rebate. Compare usable capacity, the warranty's years and energy throughput, and whether it can keep your lights on in a blackout. To get the federal rebate it must be an approved product, installed by an accredited installer.</p>
 <h2>1. Size it to your evenings</h2>
-<p>Look at your bill or usage app for the kWh you use from late afternoon to morning. A battery around that size covers your evenings; much bigger only helps if you'll export to a virtual power plant or plan for an EV. The federal rebate pays the full rate on the first 14 kWh, 60% from 14 to 28 kWh and 15% from 28 to 50 kWh, so going past 14 kWh earns less rebate per kWh.</p>
+<p>Look at your bill or usage app for the kWh you use from late afternoon to morning. A battery around that size covers your evenings; much bigger only helps if you'll export to a virtual power plant or plan for an EV. The federal rebate pays the full rate on the first 14 kWh, 60% from 14 to 28 kWh and 15% from 28 to 50 kWh, so going past 14 kWh earns less rebate per kWh. From 1 April 2027 it pays 30% from 14 to 25 kWh and nothing above 25 kWh.</p>
 <h2>2. Compare usable capacity</h2>
 <p>Batteries list total and usable capacity. Compare usable kWh, because that's what you can actually draw and what the rebate is based on.</p>
 <h2>3. Read the warranty properly</h2>
@@ -307,7 +307,7 @@ ${qldFaq({ R, money }).map(([q, a]) => `<h2>${q}</h2><p>${a}</p>`).join("\n")}
 <ul><li><b>Size.</b> More kilowatts, more certificates.</li><li><b>Zone.</b> Australia is split into four STC zones. Zone 1 (Alice Springs, the Pilbara) earns the most per kW. Zone 4 (Victoria, Tasmania) earns the least.</li><li><b>Deeming years.</b> A system installed in 2026 is credited with ${R.deeming[2026]} years of output. That drops by one year every 1 January until the scheme ends in 2030.</li></ul>
 <p>A 6.6 kW system in zone 3, installed in 2026, works out at 6.6 × ${R.zoneRating[3]} × ${R.deeming[2026]} = <b class="mono">${s} certificates</b>, worth about <b class="mono">${money(s * R.stcPrice)}</b> at ${R.stcLabel} each.</p>
 <h2>The battery rebate</h2>
-<p>The Cheaper Home Batteries Program uses the same certificates. Until 31 December 2026 a battery earns ${R.batteryWindows[0].factor} certificates per kWh of usable capacity on the first 14 kWh, 60% of that from 14 to 28 kWh, and 15% from 28 to 50 kWh. It needs to be at least 5 kWh. The rate steps down every six months until 2030. Our <a href="${L("guides/battery-rebate-2027/")}">guide to the January change</a> has the numbers.</p>
+<p>The Cheaper Home Batteries Program uses the same certificates. Until 31 December 2026 a battery earns ${R.batteryWindows[0].factor} certificates per kWh of usable capacity on the first 14 kWh, 60% of that from 14 to 28 kWh, and 15% from 28 to 50 kWh. It needs to be at least 5 kWh. ${R.scheduleText} Our <a href="${L("guides/battery-rebate-2027/")}">guide to the 2027 changes</a> has the numbers.</p>
 <h2>State rebates on top</h2>
 <p>Victoria's Solar Homes program pays up to $1,400 towards panels for eligible households. WA pays up to $1,300 on a battery for Synergy customers and up to $3,800 for Horizon Power customers, if the battery joins a virtual power plant. Queensland pays eligible landlords up to $3,500 towards solar on a rental through Supercharged Solar for Renters; the landlord applies to the Queensland Government before the install, and owner-occupiers aren't eligible. Other states currently rely on the federal programs, with some VPP incentives. See <a href="${L("rebates/")}">rebates by state</a>.</p>
 <h2>What to look for on the quote</h2>
@@ -317,26 +317,39 @@ ${qldFaq({ R, money }).map(([q, a]) => `<h2>${q}</h2><p>${a}</p>`).join("\n")}
   {
     slug: "battery-rebate-2027",
     short: "Battery rebate 2027",
-    title: "What changes to the battery rebate on 1 January 2027",
-    seoTitle: "Battery Rebate Change: 1 January 2027",
-    description: "The federal battery rebate steps down on 1 January 2027. What the drop is worth on a 10, 13.5 or 20 kWh battery, and whether to rush.",
+    title: "Battery rebate changes in 2027: 1 January, 1 March and 1 April",
+    seoTitle: "Battery Rebate Changes 2027: Jan, Mar & Apr",
+    description: "The federal battery rebate drops on 1 January 2027, cuts bigger batteries from 1 March, caps at 25 kWh and steps down quarterly from 1 April, and closes in 2030.",
     sources: ["batteries"],
     html: ({ R, money, L }) => {
-      const a = R.batteryWindows[0].factor, b = R.batteryWindows[1].factor;
-      const rows = [10, 13.5, 20].map((k) => [k, R.batteryStcs(k, a) * R.stcPrice, R.batteryStcs(k, b) * R.stcPrice]);
+      const W = R.batteryWindows, a = W[0], b = W[1], m = W[2], q = W[3];
+      const rows = [10, 13.5, 20, 25, 30].map((k) => [k, R.batteryStcs(k, a) * R.stcPrice, R.batteryStcs(k, b) * R.stcPrice, R.batteryStcs(k, m) * R.stcPrice, R.batteryStcs(k, q) * R.stcPrice]);
+      const quarters = W.slice(3);
       return `
-<p>The Cheaper Home Batteries rebate gets smaller on 1 January 2027. It doesn't end. The certificate rate falls from <b>${a}</b> to <b>${b}</b> per kWh, and then keeps falling every six months until the program finishes at the end of 2030.</p>
+<p>The Cheaper Home Batteries rebate gets smaller in three steps in early 2027, and it now has an end date. On ${R.batteryAnnounced} the federal government announced changes on top of the 1 January step-down already in the rules:</p>
+<ul>
+<li><b>1 January 2027:</b> the certificate rate falls from <b>${a.factor}</b> to <b>${b.factor}</b> per kWh (already legislated).</li>
+<li><b>1 March 2027:</b> each kWh from 14 to 28 kWh earns 30% of the rate instead of 60%.</li>
+<li><b>1 April 2027:</b> only the first 25 kWh earns a rebate (batteries up to 100 kWh stay eligible), the rate drops to <b>${q.factor}</b>, and it then steps down <b>every quarter</b> instead of every six months.</li>
+<li><b>1 January 2030:</b> the program closes. Batteries installed from that date get nothing.</li>
+</ul>
 <h2>What it's worth</h2>
-<div class="table-wrap"><table><thead><tr><th>Battery</th><th class="num">Installed in 2026</th><th class="num">Installed Jan to Jun 2027</th><th class="num">Difference</th></tr></thead><tbody>
-${rows.map(([k, x, y]) => `<tr><td>${k} kWh</td><td class="num mono">${money(x)}</td><td class="num mono">${money(y)}</td><td class="num mono">${money(x - y)}</td></tr>`).join("")}
+<div class="table-wrap"><table><thead><tr><th>Battery</th><th class="num">Installed in 2026</th><th class="num">Jan to Feb 2027</th><th class="num">Mar 2027</th><th class="num">Apr to Jun 2027</th></tr></thead><tbody>
+${rows.map(([k, w, x, y, z]) => `<tr><td>${k} kWh</td><td class="num mono">${money(w)}</td><td class="num mono">${money(x)}</td><td class="num mono">${money(y)}</td><td class="num mono">${money(z)}</td></tr>`).join("")}
 </tbody></table></div>
-<p class="small muted">At ${R.stcLabel} per certificate, using the size tiers that apply from 1 May 2026.</p>
+<p class="small muted">At ${R.stcLabel} per certificate. The March and April changes were announced on ${R.batteryAnnounced} and still need the regulations amended.</p>
+<p>Batteries up to 14 kWh only feel the rate drop. Bigger batteries lose the most, because the share above 14 kWh halves in March and anything above 25 kWh stops counting in April.</p>
+<h2>The new quarterly schedule</h2>
+<div class="table-wrap"><table><thead><tr><th>Installed</th><th class="num">Certificates per kWh</th><th class="num">13.5 kWh battery</th></tr></thead><tbody>
+${quarters.map((w) => `<tr><td>${w.label.replace("Installed ", "")}</td><td class="num mono">${w.factor}</td><td class="num mono">${money(R.batteryStcs(13.5, w) * R.stcPrice)}</td></tr>`).join("")}
+<tr><td>From 1 Jan 2030</td><td class="num mono">0</td><td class="num mono">${money(0)}</td></tr>
+</tbody></table></div>
 <h2>The install date is what counts</h2>
-<p>The rate is set by when the battery is installed and commissioned, not when you sign. Installers are busy before every step-down, so if you sign in December, ask for an install date in writing.</p>
+<p>The rate is set by when the battery is installed and commissioned, not when you sign. Installers are busy before every step-down, so ask for an install date in writing.</p>
 <h2>Real deadlines and made-up ones</h2>
-<p>The program steps down on 1 January and 1 July. A salesperson who says "the rebate drops on 1 January" is telling you something true. One who says the rebate <i>ends</i>, or names any other date, isn't. The Clean Energy Regulator has warned retailers that misleading claims get reported to fair trading regulators.</p>
+<p>The real dates are 1 January, 1 March and 1 April 2027, then the start of each quarter, until the program closes on 1 January 2030. A salesperson who names one of those is telling you something true. One who names any other date, or says the rebate ends next month, isn't. The Clean Energy Regulator has warned retailers that misleading claims get reported to fair trading regulators.</p>
 <h2>Should you rush?</h2>
-<p>For a typical battery the January drop is a few hundred dollars, a small share of the job. It's worth acting on if you were going to buy anyway. It isn't worth signing a quote you haven't checked: see <a href="${L("guides/how-to-read-a-solar-quote/")}">how to read a solar quote</a>. To see the drop for your battery size, use the <a href="${L("tools/battery-rebate-calculator/")}">battery rebate calculator</a> or <a href="${L("rebate-quiz/")}">check your rebate by postcode</a>.</p>`;
+<p>For a battery around 10 to 14 kWh, each step is a few hundred dollars, a small share of the job. For a 20 kWh battery the gap adds up: installing by ${R.longDate(a.to)} instead of April to June 2027 is worth about ${money((R.batteryStcs(20, a) - R.batteryStcs(20, q)) * R.stcPrice)}. Act if you were going to buy anyway, but don't sign a quote you haven't checked: see <a href="${L("guides/how-to-read-a-solar-quote/")}">how to read a solar quote</a>. To see the drop for your battery size, use the <a href="${L("tools/battery-rebate-calculator/")}">battery rebate calculator</a> or <a href="${L("rebate-quiz/")}">check your rebate by postcode</a>.</p>`;
     }
   },
   {
@@ -370,7 +383,7 @@ ${rows.map(([k, x, y]) => `<tr><td>${k} kWh</td><td class="num mono">${money(x)}
     description: "When a home battery pays for itself, when you're better off waiting, and how to size one to your evening use, not the biggest rebate.",
     sources: ["batteries"],
     html: ({ R, money, L }) => {
-      const r = R.batteryStcs(13.5, R.batteryWindows[0].factor) * R.stcPrice;
+      const r = R.batteryStcs(13.5, R.batteryWindows[0]) * R.stcPrice;
       return `
 <p>A battery stores the solar you'd otherwise export for a few cents, and lets you use it in the evening instead of buying power at full price. Whether that pays off depends on your household more than on the battery.</p>
 <h2>A battery tends to pay off when</h2>
@@ -378,7 +391,7 @@ ${rows.map(([k, x, y]) => `<tr><td>${k} kWh</td><td class="num mono">${money(x)}
 <h2>You might wait when</h2>
 <ul><li>Your evening use is small, or someone is home using solar during the day.</li><li>Your solar system is small and has little left over to store.</li><li>Your switchboard needs an upgrade that adds a lot to the price. Ask the installer.</li></ul>
 <h2>Sizing it</h2>
-<p>Size the battery to your evening and overnight use, not to the biggest rebate. Because of the tiers, kWh above 14 earn 60% of the rate and above 28 only 15%. A 13.5 kWh battery currently attracts about <b class="mono">${money(r)}</b> in federal rebate.</p>
+<p>Size the battery to your evening and overnight use, not to the biggest rebate. Because of the tiers, kWh above 14 earn 60% of the rate and above 28 only 15% (from 1 April 2027: 30% from 14 to 25 kWh, nothing above 25). A 13.5 kWh battery currently attracts about <b class="mono">${money(r)}</b> in federal rebate.</p>
 <p>Try the <a href="${L("tools/solar-savings-calculator/")}">savings calculator</a> with and without a battery to see the difference for your bill.</p>`;
     }
   },
